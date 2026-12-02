@@ -27,7 +27,7 @@
                   "Property": "Card Net Units"
                 }
               },
-              "queryRef": "_Measures.Card Net Units",
+              "queryRef": "_Measures.Card Net Units 2",
               "nativeQueryRef": "Card Net Units"
             }
           ]

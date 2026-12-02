@@ -12,14 +12,115 @@
           "formatString": "0.00"
         },
         {
-          "name": "Net Units YoY %",
+          "name": "Forecast Actual Units",
           "dataType": "Double",
-          "expression": "\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\nVAR _start = MIN ( dim_date[date] )\nVAR _end   = MAX ( dim_date[date] )\n\n-- Selection starts in the first year but runs beyond it (e.g. no slicer, or all years)\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\n\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\nVAR _prevStart = EDATE ( _curStart, -12 )\n\nVAR _cur =\n    IF (\n        _useLatestYTD,\n        CALCULATE (\n            [Net Units],\n            REMOVEFILTERS ( dim_date ),\n            DATESBETWEEN ( dim_date[date], _curStart, _end )\n        ),\n        [Net Units]\n    )\n\nVAR _prev =\n    IF (\n        _useLatestYTD,\n        CALCULATE (\n            [Net Units],\n            REMOVEFILTERS ( dim_date ),\n            DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) )\n        ),\n        CALCULATE ( [Net Units], DATEADD ( dim_date[date], -1, YEAR ) )\n    )\n\nRETURN\n    IF ( _prevStart < _first, BLANK (), DIVIDE ( _cur - _prev, _prev ) )",
-          "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %",
-          "measureTemplate": {
-            "daxTemplateName": "YearOverYear",
-            "version": 0
-          },
+          "expression": "SUM ( item_store_week_fc[actual_units] )"
+        },
+        {
+          "name": "Baseline Forecast Units",
+          "dataType": "Double",
+          "expression": "SUM ( item_store_week_fc[forecast_units] )"
+        },
+        {
+          "name": "Abs Error Units",
+          "dataType": "Double",
+          "expression": "SUM ( item_store_week_fc[abs_error] )"
+        },
+        {
+          "name": "Signed Error Units",
+          "dataType": "Double",
+          "expression": "SUM ( item_store_week_fc[signed_error] )"
+        },
+        {
+          "name": "WAPE",
+          "dataType": "Double",
+          "expression": "DIVIDE ( [Abs Error Units], [Forecast Actual Units] )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Abs Error Units"
+              },
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Forecast Actual Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Bias",
+          "dataType": "Double",
+          "expression": "DIVIDE ( [Signed Error Units], [Forecast Actual Units] )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Signed Error Units"
+              },
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Forecast Actual Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Segment Items",
+          "dataType": "Double",
+          "expression": "COUNTROWS ( item_stats )"
+        },
+        {
+          "name": "Segment Item Units",
+          "dataType": "Double",
+          "expression": "SUM ( item_stats[total_units] )"
+        },
+        {
+          "name": "Segment Item Unit Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    [Segment Item Units],\n    CALCULATE ( [Segment Item Units],\n        REMOVEFILTERS ( item_stats[abc_class] ),\n        REMOVEFILTERS ( item_stats[xyz_class] ),\n        item_stats[abc_class] <> BLANK () ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Segment Item Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Segment Item Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    [Segment Items],\n    CALCULATE ( [Segment Items],\n        REMOVEFILTERS ( item_stats[abc_class] ),\n        REMOVEFILTERS ( item_stats[xyz_class] ),\n        item_stats[abc_class] <> BLANK () ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Segment Items"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Item Weekly CV (unit-weighted)",
+          "dataType": "Double",
+          "expression": "\nVAR _t = FILTER ( item_stats, NOT ISBLANK ( item_stats[cv_weekly] ) )\nRETURN DIVIDE (\n    SUMX ( _t, item_stats[cv_weekly] * item_stats[total_units] ),\n    SUMX ( _t, item_stats[total_units] ) )"
+        },
+        {
+          "name": "Weekly CV (unit-weighted)",
+          "dataType": "Double",
+          "expression": "\nVAR _t = FILTER ( item_store_stats, NOT ISBLANK ( item_store_stats[cv_weekly] ) )\nRETURN DIVIDE (\n    SUMX ( _t, item_store_stats[cv_weekly] * item_store_stats[total_units] ),\n    SUMX ( _t, item_store_stats[total_units] ) )"
+        },
+        {
+          "name": "Top-20% Concentration",
+          "dataType": "Double",
+          "expression": "\nVAR _t =\n    FILTER (\n        ADDCOLUMNS ( VALUES ( dim_item[item_nbr] ), \"UnitsItem\", [Net Units] ),\n        [UnitsItem] > 0 )\nVAR _k = ROUNDUP ( COUNTROWS ( _t ) * 0.2, 0 )\nRETURN DIVIDE (\n    SUMX ( TOPN ( _k, _t, [UnitsItem], DESC ), [UnitsItem] ),\n    SUMX ( _t, [UnitsItem] ) )",
           "references": {
             "measures": [
               {
@@ -31,16 +132,145 @@
           }
         },
         {
-          "name": "Sparkline Net Units",
+          "name": "Promo Units",
           "dataType": "Double",
-          "expression": "\nVAR _w = 120\nVAR _h = 36\nVAR _p = 3\nVAR _lastKey =\n    MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\nVAR _m =\n    FILTER (\n        ADDCOLUMNS (\n            SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\n            \"Val\",\n                VAR y = dim_date[year]\n                VAR m = dim_date[month]\n                RETURN\n                    COALESCE (\n                        CALCULATE (\n                            [Net Units],\n                            REMOVEFILTERS ( dim_date ),\n                            dim_date[year] = y,\n                            dim_date[month] = m\n                        ),\n                        0\n                    )\n        ),\n        [MonthKey] < _lastKey\n    )\nVAR _n   = COUNTROWS ( _m )\nVAR _min = MINX ( _m, [Val] )\nVAR _max = MAXX ( _m, [Val] )\nVAR _rng = IF ( _max = _min, 1, _max - _min )\nRETURN\n    CONCATENATEX (\n        _m,\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\n            & \",\"\n            & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\n        \" \",\n        [MonthKey], ASC\n    )",
-          "formatString": "General Number",
+          "expression": "SUM ( item_store_promo[promo_units] )"
+        },
+        {
+          "name": "Expected Promo Units",
+          "dataType": "Double",
+          "expression": "SUM ( item_store_promo[expected_promo_units] )"
+        },
+        {
+          "name": "Promo Uplift",
+          "dataType": "Double",
+          "expression": "\nVAR _e = [Expected Promo Units]\nVAR _rowsNow = COUNTROWS ( dim_date )\nVAR _rowsYearOnly = CALCULATE ( COUNTROWS ( dim_date ), ALLEXCEPT ( dim_date, dim_date[year] ) )\nRETURN\nIF (\n    _rowsNow <> _rowsYearOnly || ISBLANK ( _e ) || _e = 0,\n    BLANK (),\n    DIVIDE ( [Promo Units], _e ) - 1 )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Expected Promo Units"
+              },
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Promo Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Promo Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    CALCULATE ( COUNTROWS ( fact_sales ), fact_sales[onpromotion] = TRUE () ),\n    CALCULATE ( COUNTROWS ( fact_sales ), NOT ISBLANK ( fact_sales[onpromotion] ) ) )"
+        },
+        {
+          "name": "Numeric Distribution",
+          "dataType": "Double",
+          "expression": "\nDIVIDE ( SUM ( item_coverage_grid[sold_flag] ), COUNTROWS ( item_coverage_grid ) )"
+        },
+        {
+          "name": "Items by Reach",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT ( item_reach[item_nbr] )"
+        },
+        {
+          "name": "Assortment Depth",
+          "dataType": "Double",
+          "expression": "AVERAGE ( store_profile[active_items] )"
+        },
+        {
+          "name": "Assortment Share",
+          "dataType": "Double",
+          "expression": "AVERAGE ( store_profile[assortment_share] )"
+        },
+        {
+          "name": "Peak-to-Average (p95)",
+          "dataType": "Double",
+          "expression": "AVERAGE ( store_profile[p95_to_avg] )"
+        },
+        {
+          "name": "Peak-to-Average (max day)",
+          "dataType": "Double",
+          "expression": "AVERAGE ( store_profile[peak_to_avg] )"
+        },
+        {
+          "name": "Transactions",
+          "dataType": "Double",
+          "expression": "SUM ( fact_transactions[transaction_count] )"
+        },
+        {
+          "name": "Store Traffic",
+          "dataType": "Double",
+          "expression": "DIVIDE ( [Transactions], COUNTROWS ( fact_transactions ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Transactions"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Units per Transaction",
+          "dataType": "Double",
+          "expression": "\nIF ( ISCROSSFILTERED ( dim_item ), BLANK (),\n     DIVIDE ( [Net Units], [Transactions] ) )",
           "references": {
             "measures": [
               {
                 "schema": "extension",
                 "entity": "_Measures",
                 "name": "Net Units"
+              },
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Transactions"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Avg Daily Units",
+          "dataType": "Double",
+          "expression": "DIVIDE ( [Net Units], DISTINCTCOUNT ( fact_sales[date_key] ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Net Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Payday Index",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    CALCULATE ( [Avg Daily Units], dim_date[is_payday] = TRUE () ),\n    CALCULATE ( [Avg Daily Units], dim_date[is_payday] = FALSE () ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Avg Daily Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Earthquake Impact",
+          "dataType": "Double",
+          "expression": "\nVAR _win =\n    CALCULATETABLE ( VALUES ( dim_date[date] ),\n        REMOVEFILTERS ( dim_date ), dim_date[is_earthquake_window] = TRUE () )\nVAR _cur =\n    CALCULATE ( [Avg Daily Units],\n        REMOVEFILTERS ( dim_date ), dim_date[is_earthquake_window] = TRUE () )\nVAR _ly =\n    CALCULATE ( [Avg Daily Units],\n        REMOVEFILTERS ( dim_date ),\n        TREATAS ( SELECTCOLUMNS ( _win, \"d\", EDATE ( dim_date[date], -12 ) ), dim_date[date] ) )\nRETURN DIVIDE ( _cur, _ly ) - 1",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Avg Daily Units"
               }
             ]
           }
@@ -48,38 +278,148 @@
         {
           "name": "Card Net Units",
           "dataType": "Double",
-          "expression": "\nVAR _label = \"Net Units\"                                     -- EDIT: card name\nVAR _icon  = \"<path d='M5 20V10M12 20V4M19 20v-7'/>\"         -- EDIT: icon\nVAR _v     = [Net Units]                                     -- EDIT: the KPI measure\nVAR _val   = FORMAT ( DIVIDE ( _v, 1000000000 ), \"0.00\", \"en-US\" ) & \"bn\"   -- EDIT: number format\nVAR _pts   = [Sparkline Net Units]                           -- EDIT: this KPI's sparkline\nVAR _g     = [Net Units YoY %]                               -- EDIT: this KPI's growth measure\n-- ===== below this line: do not edit =====\nVAR _fill  = SWITCH ( TRUE (), ISBLANK ( _g ), \"#EBEBEB\", _g >= 0, \"#9FD89F\", \"#EEACB2\" )\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\n                  IF ( _g >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _g ), \"0.0%\" ) )\nVAR _ctx   = [YoY Card Label]\nVAR _area  = _pts & \" 117,36 3,36\"\nRETURN\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\n             align-items:center;gap:6px 12px;'>\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\n                border-radius:12px;background:#D4EDFC;display:flex;\n                align-items:center;justify-content:center;'>\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\n    </div>\n    <div style='min-width:0;'>\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\n    </div>\n  </div>\n  <div style='flex:1 1 90px;min-width:90px;'>\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\n                stroke-linejoin='round' stroke-linecap='round'\n                vector-effect='non-scaling-stroke'/>\n    </svg>\n  </div>\n  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\n  </div>\n</div>\"",
-          "formatString": "General Number",
+          "expression": "\n-- ===== EDIT PER KPI (also Find/Replace [Net Units], 5 places in total) =====\nVAR _label = \"Net Units\"\nVAR _icon  = \"<path d='M5 20V10M12 20V4M19 20v-7'/>\"\nVAR _v     = [Net Units]\nVAR _val   = FORMAT ( DIVIDE ( _v, 1000000000 ), \"0.00\", \"en-US\" ) & \"bn\"\nVAR _ratio = FALSE ()    -- TRUE: pill shows percentage points; FALSE: % change\nVAR _dir   = 1           -- 1 higher is better, -1 lower is better, 0 neutral (grey pill)\nVAR _spark = TRUE ()     -- FALSE hides the sparkline (use for slow KPIs)\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )   -- WAPE: DATE ( 2014, 1, 1 )\n-- ===== below this line: do not edit (except [Net Units] x4) =====\nVAR _start = MIN ( dim_date[date] )\nVAR _end   = MAX ( dim_date[date] )\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\nVAR _prevStart = EDATE ( _curStart, -12 )\nVAR _cur  = IF ( _useLatestYTD,\n              CALCULATE ( [Net Units], REMOVEFILTERS ( dim_date ),\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\n              _v )\nVAR _prev = IF ( _useLatestYTD,\n              CALCULATE ( [Net Units], REMOVEFILTERS ( dim_date ),\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\n              CALCULATE ( [Net Units], DATEADD ( dim_date[date], -1, YEAR ) ) )\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\n              BLANK (),\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\nVAR _fill  = SWITCH ( TRUE (),\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\n                 _g * _dir > 0, \"#9FD89F\",\n                 \"#EEACB2\" )\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\n                  & IF ( _ratio,\n                         FORMAT ( ABS ( _g ) * 100, \"0.0\", \"en-US\" ) & \" pp\",\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\nVAR _ctx   = SWITCH ( TRUE (),\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\n                 \"vs same period LY\" )\nVAR _w = 120\nVAR _h = 36\nVAR _p = 3\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\nVAR _m =\n    FILTER (\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\n                   RETURN CALCULATE ( [Net Units], REMOVEFILTERS ( dim_date ),\n                          dim_date[year] = y, dim_date[month] = m ) ),\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\nVAR _n   = COUNTROWS ( _m )\nVAR _min = MINX ( _m, [Val] )\nVAR _max = MAXX ( _m, [Val] )\nVAR _rng = IF ( _max = _min, 1, _max - _min )\nVAR _pts = IF ( _spark,\n    CONCATENATEX ( _m,\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\n        \" \", [MonthKey], ASC ),\n    \"\" )\nVAR _area  = _pts & \" 117,36 3,36\"\nRETURN\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\n             align-items:center;gap:6px 12px;'>\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\n                border-radius:12px;background:#D4EDFC;display:flex;\n                align-items:center;justify-content:center;'>\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\n    </div>\n    <div style='min-width:0;'>\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\n    </div>\n  </div>\"\n& IF ( _spark,\n\"  <div style='flex:1 1 90px;min-width:90px;'>\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\n                stroke-linejoin='round' stroke-linecap='round'\n                vector-effect='non-scaling-stroke'/>\n    </svg>\n  </div>\", \"\" )\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\n  </div>\n</div>\"",
           "references": {
             "measures": [
               {
                 "schema": "extension",
                 "entity": "_Measures",
                 "name": "Net Units"
-              },
-              {
-                "schema": "extension",
-                "entity": "_Measures",
-                "name": "Sparkline Net Units"
-              },
-              {
-                "schema": "extension",
-                "entity": "_Measures",
-                "name": "Net Units YoY %"
-              },
-              {
-                "schema": "extension",
-                "entity": "_Measures",
-                "name": "YoY Card Label"
               }
             ]
           }
         },
         {
-          "name": "YoY Card Label",
+          "name": "Active Items",
           "dataType": "Double",
-          "expression": "\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\nVAR _start = MIN ( dim_date[date] )\nVAR _end   = MAX ( dim_date[date] )\nRETURN\n    SWITCH (\n        TRUE (),\n        _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 ), \"Latest YTD vs same period LY\",\n        EDATE ( _start, -12 ) < _first, \"No prior year\",\n        \"vs same period LY\"\n    )",
-          "formatString": "General Number"
+          "expression": "DISTINCTCOUNT ( fact_sales[item_nbr] )"
+        },
+        {
+          "name": "Active Stores",
+          "dataType": "Double",
+          "expression": "DISTINCTCOUNT ( fact_sales[store_nbr] )"
+        },
+        {
+          "name": "Perishable Share",
+          "dataType": "Double",
+          "expression": "\nDIVIDE ( CALCULATE ( [Net Units], dim_item[perishable] = TRUE () ), [Net Units] )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Net Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Returned Units",
+          "dataType": "Double",
+          "expression": "-CALCULATE ( SUM ( fact_sales[unit_sales] ), fact_sales[is_return] = TRUE () )"
+        },
+        {
+          "name": "Return Rate",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    [Returned Units],\n    CALCULATE ( SUM ( fact_sales[unit_sales] ), fact_sales[is_return] = FALSE () ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Returned Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Seasonality Index",
+          "dataType": "Double",
+          "expression": "\nDIVIDE (\n    [Avg Daily Units],\n    CALCULATE ( [Avg Daily Units], ALLEXCEPT ( dim_date, dim_date[year] ) ) )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Avg Daily Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Card Active Items",
+          "dataType": "Double",
+          "expression": "\r\nVAR _label = \"Active Items\"\r\nVAR _icon  = \"<path d='M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'/>\"\r\nVAR _v     = [Active Items]\r\nVAR _val   = FORMAT ( _v, \"#,0\", \"en-US\" )\r\nVAR _ratio = FALSE ()\r\nVAR _dir   = 1\r\nVAR _spark = TRUE ()\r\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\r\n-- ===== below this line: do not edit =====\r\nVAR _start = MIN ( dim_date[date] )\r\nVAR _end   = MAX ( dim_date[date] )\r\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\r\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\r\nVAR _prevStart = EDATE ( _curStart, -12 )\r\nVAR _cur  = IF ( _useLatestYTD,\r\n              CALCULATE ( [Active Items], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\r\n              _v )\r\nVAR _prev = IF ( _useLatestYTD,\r\n              CALCULATE ( [Active Items], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\r\n              CALCULATE ( [Active Items], DATEADD ( dim_date[date], -1, YEAR ) ) )\r\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\r\n              BLANK (),\r\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\r\nVAR _fill  = SWITCH ( TRUE (),\r\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\r\n                 _g * _dir > 0, \"#9FD89F\",\r\n                 \"#EEACB2\" )\r\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\r\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\r\n                  & IF ( _ratio,\r\n                         FORMAT ( ABS ( _g ) * 100, \"0.0\", \"en-US\" ) & \" pp\",\r\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\r\nVAR _ctx   = SWITCH ( TRUE (),\r\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\r\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\r\n                 \"vs same period LY\" )\r\nVAR _w = 120\r\nVAR _h = 36\r\nVAR _p = 3\r\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\r\nVAR _m =\r\n    FILTER (\r\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\r\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\r\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\r\n                   RETURN CALCULATE ( [Active Items], REMOVEFILTERS ( dim_date ),\r\n                          dim_date[year] = y, dim_date[month] = m ) ),\r\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\r\nVAR _n   = COUNTROWS ( _m )\r\nVAR _min = MINX ( _m, [Val] )\r\nVAR _max = MAXX ( _m, [Val] )\r\nVAR _rng = IF ( _max = _min, 1, _max - _min )\r\nVAR _pts = IF ( _spark,\r\n    CONCATENATEX ( _m,\r\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\r\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\r\n        \" \", [MonthKey], ASC ),\r\n    \"\" )\r\nVAR _area  = _pts & \" 117,36 3,36\"\r\nRETURN\r\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\r\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\r\n             align-items:center;gap:6px 12px;'>\r\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\r\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\r\n                border-radius:12px;background:#D4EDFC;display:flex;\r\n                align-items:center;justify-content:center;'>\r\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\r\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\r\n    </div>\r\n    <div style='min-width:0;'>\r\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\r\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\r\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\r\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\r\n    </div>\r\n  </div>\"\r\n& IF ( _spark,\r\n\"  <div style='flex:1 1 90px;min-width:90px;'>\r\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\r\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\r\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\r\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\r\n                stroke-linejoin='round' stroke-linecap='round'\r\n                vector-effect='non-scaling-stroke'/>\r\n    </svg>\r\n  </div>\", \"\" )\r\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\r\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\r\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\r\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\r\n  </div>\r\n</div>\"",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Active Items"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Card WAPE",
+          "dataType": "Double",
+          "expression": "\r\nVAR _label = \"WAPE (baseline)\"\r\nVAR _icon  = \"<circle cx='12' cy='12' r='9'/><circle cx='12' cy='12' r='4'/>\"\r\nVAR _v     = [WAPE]\r\nVAR _val   = FORMAT ( _v, \"0.0%\", \"en-US\" )\r\nVAR _ratio = TRUE ()\r\nVAR _dir   = -1\r\nVAR _spark = TRUE ()\r\nVAR _first = DATE ( 2014, 1, 1 )\r\n-- ===== below this line: do not edit =====\r\nVAR _start = MIN ( dim_date[date] )\r\nVAR _end   = MAX ( dim_date[date] )\r\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\r\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\r\nVAR _prevStart = EDATE ( _curStart, -12 )\r\nVAR _cur  = IF ( _useLatestYTD,\r\n              CALCULATE ( [WAPE], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\r\n              _v )\r\nVAR _prev = IF ( _useLatestYTD,\r\n              CALCULATE ( [WAPE], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\r\n              CALCULATE ( [WAPE], DATEADD ( dim_date[date], -1, YEAR ) ) )\r\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\r\n              BLANK (),\r\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\r\nVAR _fill  = SWITCH ( TRUE (),\r\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\r\n                 _g * _dir > 0, \"#9FD89F\",\r\n                 \"#EEACB2\" )\r\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\r\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\r\n                  & IF ( _ratio,\r\n                         FORMAT ( ABS ( _g ) * 100, \"0.0\", \"en-US\" ) & \" pp\",\r\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\r\nVAR _ctx   = SWITCH ( TRUE (),\r\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\r\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\r\n                 \"vs same period LY\" )\r\nVAR _w = 120\r\nVAR _h = 36\r\nVAR _p = 3\r\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\r\nVAR _m =\r\n    FILTER (\r\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\r\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\r\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\r\n                   RETURN CALCULATE ( [WAPE], REMOVEFILTERS ( dim_date ),\r\n                          dim_date[year] = y, dim_date[month] = m ) ),\r\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\r\nVAR _n   = COUNTROWS ( _m )\r\nVAR _min = MINX ( _m, [Val] )\r\nVAR _max = MAXX ( _m, [Val] )\r\nVAR _rng = IF ( _max = _min, 1, _max - _min )\r\nVAR _pts = IF ( _spark,\r\n    CONCATENATEX ( _m,\r\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\r\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\r\n        \" \", [MonthKey], ASC ),\r\n    \"\" )\r\nVAR _area  = _pts & \" 117,36 3,36\"\r\nRETURN\r\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\r\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\r\n             align-items:center;gap:6px 12px;'>\r\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\r\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\r\n                border-radius:12px;background:#D4EDFC;display:flex;\r\n                align-items:center;justify-content:center;'>\r\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\r\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\r\n    </div>\r\n    <div style='min-width:0;'>\r\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\r\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\r\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\r\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\r\n    </div>\r\n  </div>\"\r\n& IF ( _spark,\r\n\"  <div style='flex:1 1 90px;min-width:90px;'>\r\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\r\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\r\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\r\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\r\n                stroke-linejoin='round' stroke-linecap='round'\r\n                vector-effect='non-scaling-stroke'/>\r\n    </svg>\r\n  </div>\", \"\" )\r\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\r\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\r\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\r\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\r\n  </div>\r\n</div>\"",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "WAPE"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Card Top-20%",
+          "dataType": "Double",
+          "expression": "\r\nVAR _label = \"Top-20% Concentration\"\r\nVAR _icon  = \"<path d='M3 20h18L12 4z'/>\"\r\nVAR _v     = [Top-20% Concentration]\r\nVAR _val   = FORMAT ( _v, \"0.0%\", \"en-US\" )\r\nVAR _ratio = TRUE ()\r\nVAR _dir   = 0\r\nVAR _spark = FALSE ()\r\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\r\n-- ===== below this line: do not edit =====\r\nVAR _start = MIN ( dim_date[date] )\r\nVAR _end   = MAX ( dim_date[date] )\r\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\r\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\r\nVAR _prevStart = EDATE ( _curStart, -12 )\r\nVAR _cur  = IF ( _useLatestYTD,\r\n              CALCULATE ( [Top-20% Concentration], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\r\n              _v )\r\nVAR _prev = IF ( _useLatestYTD,\r\n              CALCULATE ( [Top-20% Concentration], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\r\n              CALCULATE ( [Top-20% Concentration], DATEADD ( dim_date[date], -1, YEAR ) ) )\r\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\r\n              BLANK (),\r\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\r\nVAR _fill  = SWITCH ( TRUE (),\r\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\r\n                 _g * _dir > 0, \"#9FD89F\",\r\n                 \"#EEACB2\" )\r\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\r\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\r\n                  & IF ( _ratio,\r\n                         FORMAT ( ABS ( _g ) * 100, \"0.0\", \"en-US\" ) & \" pp\",\r\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\r\nVAR _ctx   = SWITCH ( TRUE (),\r\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\r\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\r\n                 \"vs same period LY\" )\r\nVAR _w = 120\r\nVAR _h = 36\r\nVAR _p = 3\r\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\r\nVAR _m =\r\n    FILTER (\r\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\r\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\r\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\r\n                   RETURN CALCULATE ( [Top-20% Concentration], REMOVEFILTERS ( dim_date ),\r\n                          dim_date[year] = y, dim_date[month] = m ) ),\r\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\r\nVAR _n   = COUNTROWS ( _m )\r\nVAR _min = MINX ( _m, [Val] )\r\nVAR _max = MAXX ( _m, [Val] )\r\nVAR _rng = IF ( _max = _min, 1, _max - _min )\r\nVAR _pts = IF ( _spark,\r\n    CONCATENATEX ( _m,\r\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\r\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\r\n        \" \", [MonthKey], ASC ),\r\n    \"\" )\r\nVAR _area  = _pts & \" 117,36 3,36\"\r\nRETURN\r\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\r\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\r\n             align-items:center;gap:6px 12px;'>\r\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\r\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\r\n                border-radius:12px;background:#D4EDFC;display:flex;\r\n                align-items:center;justify-content:center;'>\r\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\r\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\r\n    </div>\r\n    <div style='min-width:0;'>\r\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\r\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\r\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\r\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\r\n    </div>\r\n  </div>\"\r\n& IF ( _spark,\r\n\"  <div style='flex:1 1 90px;min-width:90px;'>\r\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\r\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\r\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\r\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\r\n                stroke-linejoin='round' stroke-linecap='round'\r\n                vector-effect='non-scaling-stroke'/>\r\n    </svg>\r\n  </div>\", \"\" )\r\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\r\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\r\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\r\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\r\n  </div>\r\n</div>\"",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Top-20% Concentration"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Card Perishable Share",
+          "dataType": "Double",
+          "expression": "\r\nVAR _label = \"Perishable Share\"\r\nVAR _icon  = \"<path d='M5 19c0-8 5-13 14-14 0 9-5 14-14 14zM5 19l8-8'/>\"\r\nVAR _v     = [Perishable Share]\r\nVAR _val   = FORMAT ( _v, \"0.0%\", \"en-US\" )\r\nVAR _ratio = TRUE ()\r\nVAR _dir   = 0\r\nVAR _spark = TRUE ()\r\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\r\n-- ===== below this line: do not edit =====\r\nVAR _start = MIN ( dim_date[date] )\r\nVAR _end   = MAX ( dim_date[date] )\r\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\r\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\r\nVAR _prevStart = EDATE ( _curStart, -12 )\r\nVAR _cur  = IF ( _useLatestYTD,\r\n              CALCULATE ( [Perishable Share], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\r\n              _v )\r\nVAR _prev = IF ( _useLatestYTD,\r\n              CALCULATE ( [Perishable Share], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\r\n              CALCULATE ( [Perishable Share], DATEADD ( dim_date[date], -1, YEAR ) ) )\r\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\r\n              BLANK (),\r\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\r\nVAR _fill  = SWITCH ( TRUE (),\r\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\r\n                 _g * _dir > 0, \"#9FD89F\",\r\n                 \"#EEACB2\" )\r\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\r\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\r\n                  & IF ( _ratio,\r\n                         FORMAT ( ABS ( _g ) * 100, \"0.0\", \"en-US\" ) & \" pp\",\r\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\r\nVAR _ctx   = SWITCH ( TRUE (),\r\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\r\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\r\n                 \"vs same period LY\" )\r\nVAR _w = 120\r\nVAR _h = 36\r\nVAR _p = 3\r\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\r\nVAR _m =\r\n    FILTER (\r\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\r\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\r\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\r\n                   RETURN CALCULATE ( [Perishable Share], REMOVEFILTERS ( dim_date ),\r\n                          dim_date[year] = y, dim_date[month] = m ) ),\r\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\r\nVAR _n   = COUNTROWS ( _m )\r\nVAR _min = MINX ( _m, [Val] )\r\nVAR _max = MAXX ( _m, [Val] )\r\nVAR _rng = IF ( _max = _min, 1, _max - _min )\r\nVAR _pts = IF ( _spark,\r\n    CONCATENATEX ( _m,\r\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\r\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\r\n        \" \", [MonthKey], ASC ),\r\n    \"\" )\r\nVAR _area  = _pts & \" 117,36 3,36\"\r\nRETURN\r\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\r\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\r\n             align-items:center;gap:6px 12px;'>\r\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\r\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\r\n                border-radius:12px;background:#D4EDFC;display:flex;\r\n                align-items:center;justify-content:center;'>\r\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\r\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\r\n    </div>\r\n    <div style='min-width:0;'>\r\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\r\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\r\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\r\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\r\n    </div>\r\n  </div>\"\r\n& IF ( _spark,\r\n\"  <div style='flex:1 1 90px;min-width:90px;'>\r\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\r\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\r\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\r\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\r\n                stroke-linejoin='round' stroke-linecap='round'\r\n                vector-effect='non-scaling-stroke'/>\r\n    </svg>\r\n  </div>\", \"\" )\r\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\r\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\r\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\r\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\r\n  </div>\r\n</div>\"",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Perishable Share"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Card Return Rate",
+          "dataType": "Double",
+          "expression": "\r\nVAR _label = \"Return Rate\"\r\nVAR _icon  = \"<path d='M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'/>\"\r\nVAR _v     = [Return Rate]\r\nVAR _val   = FORMAT ( _v, \"0.00%\", \"en-US\" )\r\nVAR _ratio = TRUE ()\r\nVAR _dir   = -1\r\nVAR _spark = TRUE ()\r\nVAR _first = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )\r\n-- ===== below this line: do not edit =====\r\nVAR _start = MIN ( dim_date[date] )\r\nVAR _end   = MAX ( dim_date[date] )\r\nVAR _useLatestYTD = _start < EDATE ( _first, 12 ) && _end >= EDATE ( _first, 12 )\r\nVAR _curStart  = IF ( _useLatestYTD, DATE ( YEAR ( _end ), 1, 1 ), _start )\r\nVAR _prevStart = EDATE ( _curStart, -12 )\r\nVAR _cur  = IF ( _useLatestYTD,\r\n              CALCULATE ( [Return Rate], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _curStart, _end ) ),\r\n              _v )\r\nVAR _prev = IF ( _useLatestYTD,\r\n              CALCULATE ( [Return Rate], REMOVEFILTERS ( dim_date ),\r\n                  DATESBETWEEN ( dim_date[date], _prevStart, EDATE ( _end, -12 ) ) ),\r\n              CALCULATE ( [Return Rate], DATEADD ( dim_date[date], -1, YEAR ) ) )\r\nVAR _g = IF ( _prevStart < _first || ISBLANK ( _cur ) || ISBLANK ( _prev ),\r\n              BLANK (),\r\n              IF ( _ratio, _cur - _prev, DIVIDE ( _cur - _prev, _prev ) ) )\r\nVAR _fill  = SWITCH ( TRUE (),\r\n                 ISBLANK ( _g ) || _dir = 0 || _g = 0, \"#EBEBEB\",\r\n                 _g * _dir > 0, \"#9FD89F\",\r\n                 \"#EEACB2\" )\r\nVAR _txt   = IF ( ISBLANK ( _g ), \"No prior year\",\r\n                  IF ( _g >= 0, \"▲ \", \"▼ \" )\r\n                  & IF ( _ratio,\r\n                         FORMAT ( ABS ( _g ) * 100, \"0.00\", \"en-US\" ) & \" pp\",\r\n                         FORMAT ( ABS ( _g ), \"0.0%\", \"en-US\" ) ) )\r\nVAR _ctx   = SWITCH ( TRUE (),\r\n                 _useLatestYTD, \"Latest YTD vs same period LY\",\r\n                 EDATE ( _start, -12 ) < _first, \"No prior year\",\r\n                 \"vs same period LY\" )\r\nVAR _w = 120\r\nVAR _h = 36\r\nVAR _p = 3\r\nVAR _lastKey = MAXX ( ALL ( dim_date[year], dim_date[month] ), dim_date[year] * 100 + dim_date[month] )\r\nVAR _m =\r\n    FILTER (\r\n        ADDCOLUMNS ( SUMMARIZE ( ALL ( dim_date ), dim_date[year], dim_date[month] ),\r\n            \"MonthKey\", dim_date[year] * 100 + dim_date[month],\r\n            \"Val\", VAR y = dim_date[year] VAR m = dim_date[month]\r\n                   RETURN CALCULATE ( [Return Rate], REMOVEFILTERS ( dim_date ),\r\n                          dim_date[year] = y, dim_date[month] = m ) ),\r\n        NOT ISBLANK ( [Val] ) && [MonthKey] < _lastKey )\r\nVAR _n   = COUNTROWS ( _m )\r\nVAR _min = MINX ( _m, [Val] )\r\nVAR _max = MAXX ( _m, [Val] )\r\nVAR _rng = IF ( _max = _min, 1, _max - _min )\r\nVAR _pts = IF ( _spark,\r\n    CONCATENATEX ( _m,\r\n        FORMAT ( _p + DIVIDE ( RANKX ( _m, [MonthKey], , ASC ) - 1, _n - 1 ) * ( _w - 2 * _p ), \"0.0\", \"en-US\" )\r\n        & \",\" & FORMAT ( _h - _p - DIVIDE ( [Val] - _min, _rng ) * ( _h - 2 * _p ), \"0.0\", \"en-US\" ),\r\n        \" \", [MonthKey], ASC ),\r\n    \"\" )\r\nVAR _area  = _pts & \" 117,36 3,36\"\r\nRETURN\r\n\"<div style='font-family:Segoe UI,sans-serif;width:100%;height:100vh;box-sizing:border-box;\r\n             overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-between;\r\n             align-items:center;gap:6px 12px;'>\r\n  <div style='display:flex;align-items:center;gap:12px;flex:0 1 auto;min-width:0;'>\r\n    <div style='flex:none;width:clamp(40px,18vh,56px);height:clamp(40px,18vh,56px);\r\n                border-radius:12px;background:#D4EDFC;display:flex;\r\n                align-items:center;justify-content:center;'>\r\n      <svg viewBox='0 0 24 24' style='width:56%;height:56%;' fill='none' stroke='#0A5599'\r\n           stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>\" & _icon & \"</svg>\r\n    </div>\r\n    <div style='min-width:0;'>\r\n      <div style='font-size:clamp(14px,6.4vh,18px);color:#616161;white-space:nowrap;\r\n                  overflow:hidden;text-overflow:ellipsis;'>\" & _label & \"</div>\r\n      <div style='font-size:clamp(28px,min(20vh,22vw),52px);font-weight:600;color:#242424;\r\n                  line-height:1.05;white-space:nowrap;'>\" & _val & \"</div>\r\n    </div>\r\n  </div>\"\r\n& IF ( _spark,\r\n\"  <div style='flex:1 1 90px;min-width:90px;'>\r\n    <svg viewBox='0 0 120 36' preserveAspectRatio='none'\r\n         style='display:block;width:100%;height:clamp(32px,16vh,72px);'>\r\n      <polygon points='\" & _area & \"' fill='#D4EDFC' opacity='0.7'/>\r\n      <polyline points='\" & _pts & \"' fill='none' stroke='#118DFF' stroke-width='2'\r\n                stroke-linejoin='round' stroke-linecap='round'\r\n                vector-effect='non-scaling-stroke'/>\r\n    </svg>\r\n  </div>\", \"\" )\r\n& \"  <div style='flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;'>\r\n    <span style='background:\" & _fill & \";color:#242424;font-size:clamp(13px,6vh,15px);\r\n                 padding:3px 12px;border-radius:12px;white-space:nowrap;'>\" & _txt & \"</span>\r\n    <span style='font-size:clamp(12px,5.6vh,14px);color:#616161;'>\" & _ctx & \"</span>\r\n  </div>\r\n</div>\"",
+          "formatString": "General Number",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Return Rate"
+              }
+            ]
+          }
         }
       ]
     }

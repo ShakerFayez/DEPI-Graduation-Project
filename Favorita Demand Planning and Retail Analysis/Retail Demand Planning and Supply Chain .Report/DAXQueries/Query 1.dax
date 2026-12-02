@@ -1,0 +1,3 @@
+EVALUATE ROW ( "item_stats", COUNTROWS ( item_stats ),
+               "dim_item", COUNTROWS ( dim_item ),
+               "promo", COUNTROWS ( item_store_promo ) )
