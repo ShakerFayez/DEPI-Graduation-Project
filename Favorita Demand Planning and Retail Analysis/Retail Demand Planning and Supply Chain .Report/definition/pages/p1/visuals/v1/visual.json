@@ -19,15 +19,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "LAST REFRESHED · 20 NOV 2026",
+                    "value": "LAST REFRESHED · 30 AUG 2017",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
                       "fontSize": "12pt",
                       "color": "#5b7070"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }
