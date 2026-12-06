@@ -1,16 +1,40 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v2",
   "position": {
-    "x": 735,
+    "x": 656,
     "y": 24,
     "z": 1000,
-    "height": 201,
-    "width": 375,
+    "height": 202,
+    "width": 296,
     "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Segment Item Units"
+                }
+              },
+              "queryRef": "_Measures.Segment Item Units",
+              "nativeQueryRef": "Segment Item Units",
+              "format": "#,0"
+            }
+          ]
+        }
+      }
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -107,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI card 2'"
+                  "Value": "'Total Segment Units'"
                 }
               }
             },

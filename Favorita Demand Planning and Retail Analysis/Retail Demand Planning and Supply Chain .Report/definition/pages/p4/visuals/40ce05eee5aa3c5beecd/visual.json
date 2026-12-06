@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
-  "name": "6e57e2637c797cbdcbdf",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "40ce05eee5aa3c5beecd",
   "position": {
-    "x": 48,
-    "y": 618,
-    "z": 19000,
-    "height": 75,
-    "width": 246,
-    "tabOrder": 19000
+    "x": 47.209393963275282,
+    "y": 539.2765387343369,
+    "z": 24001,
+    "height": 74.4455827882418,
+    "width": 246.941445346363,
+    "tabOrder": 24001
   },
   "visual": {
     "visualType": "slicer",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_store"
+                      "Entity": "item_stats"
                     }
                   },
-                  "Property": "store_type"
+                  "Property": "abc_class"
                 }
               },
-              "queryRef": "dim_store.store_type",
-              "nativeQueryRef": "store_type",
+              "queryRef": "item_stats.abc_class",
+              "nativeQueryRef": "abc_class",
               "active": true
             }
           ]
@@ -61,7 +61,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Store Type'"
+                  "Value": "'ABC Class'"
                 }
               }
             },
@@ -139,6 +139,19 @@
         {
           "properties": {}
         }
+      ],
+      "selection": [
+        {
+          "properties": {
+            "singleSelect": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -194,7 +207,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter 4'"
+                  "Value": "'Filter 5'"
                 }
               }
             }
@@ -235,11 +248,83 @@
           }
         }
       ]
-    },
-    "syncGroup": {
-      "groupName": "store_type",
-      "fieldChanges": true,
-      "filterChanges": true
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27d0d2f708c34e9321cc",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "onpromotion"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_sales",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "onpromotion"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "objects": {
+          "general": [
+            {
+              "properties": {
+                "isInvertedSelectionMode": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "true"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
   }
 }
