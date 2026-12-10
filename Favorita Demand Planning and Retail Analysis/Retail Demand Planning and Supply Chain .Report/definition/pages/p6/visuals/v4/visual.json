@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v4",
   "position": {
     "x": 1521,
@@ -11,6 +11,48 @@
   },
   "visual": {
     "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Peak-to-Average (p95)"
+                }
+              },
+              "queryRef": "_Measures.Peak-to-Average (p95)",
+              "nativeQueryRef": "Peak-to-Average (p95)",
+              "format": "0.0"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -107,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI card 4'"
+                  "Value": "'Avg. Store Peak-to-Average (P95)'"
                 }
               }
             },

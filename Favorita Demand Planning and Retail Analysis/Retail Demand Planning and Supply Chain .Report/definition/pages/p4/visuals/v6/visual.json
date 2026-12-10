@@ -122,19 +122,6 @@
         "sort": [
           {
             "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "item_stats"
-                  }
-                },
-                "Property": "xyz_class"
-              }
-            },
-            "direction": "Descending"
-          },
-          {
-            "field": {
               "Aggregation": {
                 "Expression": {
                   "Column": {
@@ -149,7 +136,20 @@
                 "Function": 0
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "item_stats"
+                  }
+                },
+                "Property": "xyz_class"
+              }
+            },
+            "direction": "Ascending"
           }
         ]
       }
@@ -380,8 +380,93 @@
         }
       },
       {
-        "name": "9ea9d8d52c454366e609",
+        "name": "2fc041c367e5683c0ed1",
         "ordinal": 2,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_item"
+              }
+            },
+            "Property": "family"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5b404e1a3f17c1147ac6",
+        "ordinal": 3,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "item_nbr"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "95dcd000a43eb5b0779e",
+        "ordinal": 4,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "item_stats"
+                  }
+                },
+                "Property": "total_units"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "90c0216a0b0c10b12629",
+        "ordinal": 5,
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "cv_weekly"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "490eafb5c5cf142d7b90",
+        "ordinal": 6,
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "item_stats"
+                  }
+                },
+                "Property": "weeks_with_sales"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "47b15597e845baf7b7ef",
+        "ordinal": 7,
         "field": {
           "Measure": {
             "Expression": {
@@ -430,92 +515,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "2fc041c367e5683c0ed1",
-        "ordinal": 3,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_item"
-              }
-            },
-            "Property": "family"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5b404e1a3f17c1147ac6",
-        "ordinal": 4,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "item_stats"
-              }
-            },
-            "Property": "item_nbr"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "95dcd000a43eb5b0779e",
-        "ordinal": 5,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "item_stats"
-                  }
-                },
-                "Property": "total_units"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "90c0216a0b0c10b12629",
-        "ordinal": 6,
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "item_stats"
-              }
-            },
-            "Property": "cv_weekly"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      },
-      {
-        "name": "490eafb5c5cf142d7b90",
-        "ordinal": 7,
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "item_stats"
-                  }
-                },
-                "Property": "weeks_with_sales"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

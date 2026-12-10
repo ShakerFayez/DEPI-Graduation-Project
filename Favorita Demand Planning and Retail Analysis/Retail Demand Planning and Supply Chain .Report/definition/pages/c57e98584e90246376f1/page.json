@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c57e98584e90246376f1",
+  "displayName": "Tooltip - Store Profile",
+  "displayOption": "ActualSize",
+  "height": 300,
+  "width": 400,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "47fb95b5979682ea986d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_store"
+              }
+            },
+            "Property": "store_nbr"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "d059336a02250fad2ec3",
+    "type": "Tooltip",
+    "parameters": [
+      {
+        "name": "0e7502e04153a1ae802f",
+        "boundFilter": "47fb95b5979682ea986d",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_store"
+              }
+            },
+            "Property": "store_nbr"
+          }
+        }
+      }
+    ]
+  },
+  "type": "Tooltip"
+}

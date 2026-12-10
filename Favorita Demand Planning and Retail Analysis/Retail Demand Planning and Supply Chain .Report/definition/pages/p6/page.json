@@ -5,6 +5,11 @@
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
+  "pageBinding": {
+    "name": "597bc8540d2f1d98aab7",
+    "type": "Default",
+    "parameters": []
+  },
   "objects": {
     "background": [
       {
@@ -70,5 +75,67 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "58037dada509923c8475",
+      "target": "v5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58037dada509923c8475",
+      "target": "v7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "58037dada509923c8475",
+      "target": "v8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "58037dada509923c8475",
+      "target": "v6",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1c495bc8a889f5feb91f",
+      "target": "v7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1c495bc8a889f5feb91f",
+      "target": "v5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "519cef479a6671544d05",
+      "target": "v5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "519cef479a6671544d05",
+      "target": "v8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "519cef479a6671544d05",
+      "target": "v7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ff3c5399409d9ca17c4",
+      "target": "v8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ff3c5399409d9ca17c4",
+      "target": "v6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7ff3c5399409d9ca17c4",
+      "target": "0e86e9763075cc5c1327",
+      "type": "NoFilter"
+    }
+  ]
 }
