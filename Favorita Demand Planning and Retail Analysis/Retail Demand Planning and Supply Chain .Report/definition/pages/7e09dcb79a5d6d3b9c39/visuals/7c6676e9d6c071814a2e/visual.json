@@ -28,7 +28,7 @@
                 }
               },
               "queryRef": "_Measures.Classified Unit Share",
-              "nativeQueryRef": "Unit Share",
+              "nativeQueryRef": "Classified Unit Share",
               "displayName": "Unit Share",
               "format": "0.0%;-0.0%;0.0%"
             }
@@ -47,20 +47,6 @@
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Classified Unit Share"
           }
         },
         {
@@ -90,7 +76,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Classified Unit Share"
+            "id": "default"
           }
         }
       ]
@@ -117,6 +103,13 @@
               "expr": {
                 "Literal": {
                   "Value": "''"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

@@ -24,32 +24,14 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Segment Planning Policy"
+                  "Property": "Segment Suggested Action"
                 }
               },
-              "queryRef": "_Measures.Segment Planning Policy",
-              "nativeQueryRef": "Segment Planning Policy"
+              "queryRef": "_Measures.Segment Suggested Action",
+              "nativeQueryRef": "Segment Suggested Action"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Schema": "extension",
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Segment Planning Policy"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {

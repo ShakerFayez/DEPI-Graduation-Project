@@ -75,5 +75,52 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "40ce05eee5aa3c5beecd",
+      "target": "adb67b6bd827a13ba3a5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "40ce05eee5aa3c5beecd",
+      "target": "0590e6c809567dde23b6",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v6",
+      "target": "40ce05eee5aa3c5beecd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v6",
+      "target": "df73b5e5a4be0df5ec9e",
+      "type": "DataFilter"
+    },
+    {
+      "source": "v6",
+      "target": "32f75de1549f97ff87d4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "v6",
+      "target": "adb67b6bd827a13ba3a5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v6",
+      "target": "cb84a4ecb00aea3f67e3",
+      "type": "HighlightFilter"
+    },
+    {
+      "source": "0590e6c809567dde23b6",
+      "target": "adb67b6bd827a13ba3a5",
+      "type": "NoFilter"
+    },
+    {
+      "source": "v6",
+      "target": "0590e6c809567dde23b6",
+      "type": "NoFilter"
+    }
+  ]
 }

@@ -1,16 +1,203 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v7",
   "position": {
-    "x": 342,
-    "y": 680,
+    "x": 341.4602028354484,
+    "y": 789.49078744756548,
     "z": 6000,
-    "height": 376,
-    "width": 899,
+    "height": 252.28906706313387,
+    "width": 787.31588169702115,
     "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "item_nbr"
+                }
+              },
+              "queryRef": "dim_item.item_nbr",
+              "nativeQueryRef": "Items",
+              "displayName": "Items"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_item"
+                    }
+                  },
+                  "Property": "family"
+                }
+              },
+              "queryRef": "dim_item.family",
+              "nativeQueryRef": "Family",
+              "displayName": "Family"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "item_reach"
+                        }
+                      },
+                      "Property": "stores_ever_selling"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(item_reach.stores_ever_selling)",
+              "nativeQueryRef": "Stores ever Selling",
+              "displayName": "Stores ever Selling"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "item_stats"
+                    }
+                  },
+                  "Property": "abc_class"
+                }
+              },
+              "queryRef": "item_stats.abc_class",
+              "nativeQueryRef": "abc_class"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "item_stats"
+                    }
+                  },
+                  "Property": "xyz_class"
+                }
+              },
+              "queryRef": "item_stats.xyz_class",
+              "nativeQueryRef": "xyz_class"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "item_reach"
+                      }
+                    },
+                    "Property": "stores_ever_selling"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "194.2564381779203D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.family"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "184.8527609776845D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(item_reach.stores_ever_selling)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "103.62360989372272D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.item_nbr"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "108.62358697044039D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "item_stats.abc_class"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "125.19770004582452D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "item_stats.xyz_class"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
     "visualContainerObjects": {
       "background": [
         {
@@ -107,7 +294,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table 7'"
+                  "Value": "'Narrow-Reach Items'"
                 }
               }
             },
@@ -131,7 +318,189 @@
             }
           }
         }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'107 items sold in 15 or fewer stores · N/A = fewer than 8 active weeks'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FlashyRows'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8a34edfb542da52779c0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_reach"
+              }
+            },
+            "Property": "stores_ever_selling"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "i",
+              "Entity": "item_reach",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "And": {
+                  "Left": {
+                    "Comparison": {
+                      "ComparisonKind": 4,
+                      "Left": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Source": "i"
+                            }
+                          },
+                          "Property": "stores_ever_selling"
+                        }
+                      },
+                      "Right": {
+                        "Literal": {
+                          "Value": "15L"
+                        }
+                      }
+                    }
+                  },
+                  "Right": {
+                    "Not": {
+                      "Expression": {
+                        "Comparison": {
+                          "ComparisonKind": 0,
+                          "Left": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Source": "i"
+                                }
+                              },
+                              "Property": "stores_ever_selling"
+                            }
+                          },
+                          "Right": {
+                            "Literal": {
+                              "Value": "null"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      },
+      {
+        "name": "4b6c712e369e64f71d1a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_item"
+              }
+            },
+            "Property": "item_nbr"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b05e72c69f7395cb48da",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_item"
+              }
+            },
+            "Property": "family"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "165127d90e59b4443c57",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "item_reach"
+                  }
+                },
+                "Property": "stores_ever_selling"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "833556c5807de7e67079",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "abc_class"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f70062ba7fcf1354d9aa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "xyz_class"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

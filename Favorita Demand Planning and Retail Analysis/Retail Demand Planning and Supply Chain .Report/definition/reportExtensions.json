@@ -184,7 +184,7 @@
           "name": "Numeric Distribution",
           "dataType": "Double",
           "expression": "\nDIVIDE ( SUM ( item_coverage_grid[sold_flag] ), COUNTROWS ( item_coverage_grid ) )",
-          "formatString": "0.00\\ %;-0.00\\ %;0.00\\ %"
+          "formatString": "0.0\\ %;-0.0\\ %;0.0\\ %"
         },
         {
           "name": "Items by Reach",
@@ -460,6 +460,61 @@
               }
             ]
           }
+        },
+        {
+          "name": "Cumulative Item Unit Share",
+          "dataType": "Double",
+          "expression": "\nVAR CurrentItem =\n    SELECTEDVALUE(item_stats[item_nbr])\n\nVAR CurrentUnits =\n    SUM(item_stats[total_units])\n\nVAR ItemsTable =\n    CALCULATETABLE(\n        ADDCOLUMNS(\n            VALUES(item_stats[item_nbr]),\n            \"@Units\",\n                CALCULATE(SUM(item_stats[total_units]))\n        ),\n        ALLSELECTED(item_stats[item_nbr])\n    )\n\nVAR CumulativeUnits =\n    SUMX(\n        FILTER(\n            ItemsTable,\n            [@Units] > CurrentUnits\n                || (\n                    [@Units] = CurrentUnits\n                    && item_stats[item_nbr] <= CurrentItem\n                )\n        ),\n        [@Units]\n    )\n\nVAR TotalUnits =\n    SUMX(\n        ItemsTable,\n        [@Units]\n    )\n\nRETURN\n    IF(\n        NOT ISBLANK(CurrentItem),\n        DIVIDE(CumulativeUnits, TotalUnits)\n    )",
+          "formatString": "0.0\\ %;-0.0\\ %;0.0\\ %"
+        },
+        {
+          "name": "Show Top 10 per XYZ",
+          "dataType": "Double",
+          "expression": "\nVAR _CurrentXYZ =\n    SELECTEDVALUE ( item_stats[xyz_class] )\n\nVAR _CurrentItem =\n    SELECTEDVALUE ( item_stats[item_nbr] )\n\nVAR _CurrentUnits =\n    [Segment Item Units]\n\nVAR _SelectedFamilies =\n    ALLSELECTED ( dim_item[family] )\n\nVAR _Candidates =\n    CALCULATETABLE (\n        ADDCOLUMNS (\n            VALUES ( item_stats[item_nbr] ),\n            \"@Units\", [Segment Item Units]\n        ),\n        REMOVEFILTERS (\n            item_stats[item_nbr],\n            item_stats[total_units],\n            item_stats[cv_weekly],\n            item_stats[weeks_with_sales]\n        ),\n        REMOVEFILTERS ( dim_item[family] ),\n        _SelectedFamilies\n    )\n\nVAR _Rank =\n    1\n        + COUNTROWS (\n            FILTER (\n                _Candidates,\n                [@Units] > _CurrentUnits\n                    || (\n                        [@Units] = _CurrentUnits\n                            && item_stats[item_nbr] < _CurrentItem\n                    )\n            )\n        )\n\nRETURN\n    IF (\n        ISINSCOPE ( item_stats[item_nbr] )\n            && _CurrentXYZ IN { \"Y\", \"Z\" }\n            && NOT ISBLANK ( _CurrentUnits )\n            && _Rank <= 10,\n        1\n    )",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Segment Item Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Classified Item Share",
+          "dataType": "Double",
+          "expression": "\nVAR _Denominator =\n    CALCULATE(\n        [Segment Items],\n        REMOVEFILTERS(\n            item_stats[abc_class],\n            item_stats[xyz_class]\n        ),\n        FILTER(\n            ALL(\n                item_stats[abc_class],\n                item_stats[xyz_class]\n            ),\n            NOT ISBLANK(item_stats[abc_class])\n                && NOT ISBLANK(item_stats[xyz_class])\n                && item_stats[xyz_class] <> \"n/a\"\n        )\n    )\nRETURN\n    DIVIDE([Segment Items], _Denominator)",
+          "formatString": "0.0\\ %;-0.0\\ %;0.0\\ %",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Segment Items"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Classified Unit Share",
+          "dataType": "Double",
+          "expression": "\nVAR _Denominator =\n    CALCULATE(\n        [Segment Item Units],\n        REMOVEFILTERS(\n            item_stats[abc_class],\n            item_stats[xyz_class]\n        ),\n        FILTER(\n            ALL(\n                item_stats[abc_class],\n                item_stats[xyz_class]\n            ),\n            NOT ISBLANK(item_stats[abc_class])\n                && NOT ISBLANK(item_stats[xyz_class])\n                && item_stats[xyz_class] <> \"n/a\"\n        )\n    )\nRETURN\n    DIVIDE([Segment Item Units], _Denominator)",
+          "formatString": "0.0\\ %;-0.0\\ %;0.0\\ %",
+          "references": {
+            "measures": [
+              {
+                "schema": "extension",
+                "entity": "_Measures",
+                "name": "Segment Item Units"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Segment Suggested Action",
+          "dataType": "Double",
+          "expression": "\nVAR _ABC =\n    UPPER(TRIM(SELECTEDVALUE(item_stats[abc_class])))\n\nVAR _XYZ =\n    UPPER(TRIM(SELECTEDVALUE(item_stats[xyz_class])))\n\nVAR _Segment =\n    _ABC & _XYZ\n\nRETURN\n    SWITCH(\n        TRUE(),\n\n        _ABC = \"\" || _XYZ = \"\" || _XYZ = \"N/A\",\n            \"No suggested action available for unclassified items.\",\n\n        _Segment = \"AX\",\n            \"Automate and monitor regularly.\",\n\n        _Segment = \"AY\",\n            \"Review frequently and monitor demand changes.\",\n\n        _Segment = \"AZ\",\n            \"Review individually and investigate unusual demand.\",\n\n        _Segment = \"BX\",\n            \"Use standard monitoring.\",\n\n        _Segment = \"BY\",\n            \"Review periodically and monitor variability.\",\n\n        _Segment = \"BZ\",\n            \"Investigate unusual demand patterns.\",\n\n        _Segment = \"CX\",\n            \"Use simple, low-touch management.\",\n\n        _Segment = \"CY\",\n            \"Use simple management with periodic checks.\",\n\n        _Segment = \"CZ\",\n            \"Review its assortment role before considering delisting.\",\n\n        \"No suggested action available.\"\n    )"
         }
       ]
     }

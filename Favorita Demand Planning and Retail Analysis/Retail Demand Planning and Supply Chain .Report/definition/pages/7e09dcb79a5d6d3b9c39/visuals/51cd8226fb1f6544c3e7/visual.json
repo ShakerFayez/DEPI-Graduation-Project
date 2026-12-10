@@ -28,7 +28,7 @@
                 }
               },
               "queryRef": "_Measures.Classified Item Share",
-              "nativeQueryRef": "Item Share",
+              "nativeQueryRef": "Classified Item Share",
               "displayName": "Item Share",
               "format": "0.0%;-0.0%;0.0%"
             }

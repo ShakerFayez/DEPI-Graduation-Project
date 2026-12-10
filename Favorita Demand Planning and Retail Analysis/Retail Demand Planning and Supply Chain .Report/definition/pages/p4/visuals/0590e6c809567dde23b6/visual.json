@@ -4,10 +4,10 @@
   "position": {
     "x": 1302,
     "y": 744,
-    "z": 20000,
+    "z": 17000,
     "height": 310,
     "width": 594,
-    "tabOrder": 20000
+    "tabOrder": 17000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -269,7 +269,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Default'"
                 }
               }
             }
@@ -277,5 +284,53 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "da758057bc4e96e00a23",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "abc_class"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "02d27c612ba23b12ff17",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Segment Item Share"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c1f600036bc254b7eb4f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Segment Item Unit Share"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
