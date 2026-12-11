@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9e489583c13b72f666d0",
+  "position": {
+    "x": 341.4602028354484,
+    "y": 1050.4794775128764,
+    "z": 21000,
+    "height": 30.448680507619606,
+    "width": 1420.2134551054,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Data notes: All metrics are measured in units, not revenue or cost. Selling coverage does not represent shelf availability. Missing sales records do not prove that products were out of stock.",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10.5pt",
+                      "color": "#333333"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

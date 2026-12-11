@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0e86e9763075cc5c1327",
   "position": {
-    "x": 1152.7000477884565,
-    "y": 239.23963255986831,
-    "z": 20000,
-    "height": 415.40699835395316,
-    "width": 741.64286093559178,
-    "tabOrder": 20000
+    "x": 1014.4698481363573,
+    "y": 239.57959513183346,
+    "z": 15000,
+    "height": 415.52086030677367,
+    "width": 879.70632587470107,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "scatterChart",
@@ -305,6 +305,50 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 9,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "scopeId": {
+                  "Comparison": {
+                    "ComparisonKind": 0,
+                    "Left": {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Entity": "dim_store"
+                          }
+                        },
+                        "Property": "store_type"
+                      }
+                    },
+                    "Right": {
+                      "Literal": {
+                        "Value": "'B'"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -373,7 +417,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Each dot represents one store · Dashed lines show network medians'"
+                  "Value": "'One dot per store · Dashed lines show medians'"
                 }
               }
             }

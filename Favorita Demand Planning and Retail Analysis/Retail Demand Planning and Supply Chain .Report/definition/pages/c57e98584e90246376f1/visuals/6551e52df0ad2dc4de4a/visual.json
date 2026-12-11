@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6551e52df0ad2dc4de4a",
   "position": {
-    "x": 16,
-    "y": 18,
+    "x": 215,
+    "y": 90,
     "z": 0,
-    "height": 92,
-    "width": 215,
+    "height": 95,
+    "width": 195,
     "tabOrder": 0
   },
   "visual": {
@@ -53,6 +53,26 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "cartesianTrendVisual": [
+        {
+          "properties": {
+            "showDataLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
         }
       ]

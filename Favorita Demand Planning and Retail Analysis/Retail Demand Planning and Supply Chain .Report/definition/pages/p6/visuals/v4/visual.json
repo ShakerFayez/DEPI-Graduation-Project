@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v4",
   "position": {
-    "x": 1521,
-    "y": 24,
+    "x": 1521.0000000000002,
+    "y": 24.060076380850159,
     "z": 3000,
     "height": 201,
     "width": 375,
@@ -49,6 +49,19 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
         }
       ]
@@ -168,6 +181,19 @@
                       "Value": "'#222d2f'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'P95 day vs average day'"
                 }
               }
             }
