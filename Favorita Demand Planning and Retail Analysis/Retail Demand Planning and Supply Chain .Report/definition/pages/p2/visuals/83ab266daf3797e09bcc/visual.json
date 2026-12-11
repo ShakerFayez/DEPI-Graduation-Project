@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "83ab266daf3797e09bcc",
   "position": {
     "x": 341.96122824395076,
     "y": 23.183812084335646,
-    "z": 20001,
+    "z": 16000,
     "height": 200.92637139757559,
     "width": 245.3620112258856,
-    "tabOrder": 20001
+    "tabOrder": 16000
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6865",
@@ -24,11 +24,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Card Net Units"
+                  "Property": "Card Active Items"
                 }
               },
-              "queryRef": "_Measures.Card Net Units",
-              "nativeQueryRef": "Card Net Units1"
+              "queryRef": "_Measures.Card Active Items",
+              "nativeQueryRef": "Card Active Items"
             }
           ]
         }
@@ -44,7 +44,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Card Net Units"
+                "Property": "Card Active Items"
               }
             },
             "direction": "Descending"

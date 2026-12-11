@@ -261,23 +261,5 @@
       "fieldChanges": true,
       "filterChanges": true
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9184b5a07ad2fd276f1d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_item"
-              }
-            },
-            "Property": "family"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

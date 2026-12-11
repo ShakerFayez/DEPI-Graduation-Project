@@ -307,38 +307,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e94d4a5aa67a78c7b206",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "item_reach"
-              }
-            },
-            "Property": "reach_bin"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "23cda81505ffe390dcc3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Schema": "extension",
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Items by Reach"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

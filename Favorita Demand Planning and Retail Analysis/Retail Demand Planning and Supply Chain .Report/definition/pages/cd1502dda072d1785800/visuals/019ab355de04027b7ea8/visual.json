@@ -254,23 +254,5 @@
       "fieldChanges": true,
       "filterChanges": true
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7bf51a5d253d35489978",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_store"
-              }
-            },
-            "Property": "state"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

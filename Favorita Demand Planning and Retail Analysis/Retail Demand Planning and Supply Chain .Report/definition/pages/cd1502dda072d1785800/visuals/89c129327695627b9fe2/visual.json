@@ -258,21 +258,6 @@
         },
         "howCreated": "User",
         "isLockedInViewMode": true
-      },
-      {
-        "name": "cb567ba007ffb00a0fcf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Schema": "extension",
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Items by Reach"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
