@@ -748,52 +748,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "851344a8294d2873b892",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_store"
-              }
-            },
-            "Property": "store_type"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6a07ea12cba62addb39c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_item"
-              }
-            },
-            "Property": "family"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ffb4d76a820f1bfd36eb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Schema": "extension",
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Numeric Distribution"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
