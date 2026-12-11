@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v2",
   "position": {
-    "x": 735,
-    "y": 24,
+    "x": 1127.8200676118163,
+    "y": 24.196189505713487,
     "z": 1000,
     "height": 201,
     "width": 375,
@@ -24,12 +24,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Assortment Depth"
+                  "Property": "Units per Transaction"
                 }
               },
-              "queryRef": "_Measures.Assortment Depth",
-              "nativeQueryRef": "Assortment Depth",
-              "format": "0.00"
+              "queryRef": "_Measures.Units per Transaction",
+              "nativeQueryRef": "Units per Transaction",
+              "format": "0.0"
             }
           ]
         }
@@ -149,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Avg. Active Items per Store'"
+                  "Value": "'Net Units per Transaction'"
                 }
               }
             },
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average number of items sold per store · Full period'"
+                  "Value": "'Units divided by transactions'"
                 }
               }
             },

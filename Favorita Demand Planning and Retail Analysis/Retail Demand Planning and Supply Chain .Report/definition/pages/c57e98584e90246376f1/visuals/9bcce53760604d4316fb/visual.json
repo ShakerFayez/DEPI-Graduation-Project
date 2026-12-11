@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9bcce53760604d4316fb",
   "position": {
-    "x": 16,
-    "y": 130,
+    "x": 10,
+    "y": 90,
     "z": 1000,
-    "height": 92,
-    "width": 215,
+    "height": 95,
+    "width": 195,
     "tabOrder": 1000
   },
   "visual": {
@@ -17,19 +17,23 @@
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Schema": "extension",
-                      "Entity": "_Measures"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "store_profile"
+                        }
+                      },
+                      "Property": "selling_days"
                     }
                   },
-                  "Property": "Peak-to-Average (max day)"
+                  "Function": 0
                 }
               },
-              "queryRef": "_Measures.Peak-to-Average (max day)",
-              "nativeQueryRef": "Peak-to-Average (max day)",
-              "format": "0.0\"x\""
+              "queryRef": "Sum(store_profile.selling_days)",
+              "nativeQueryRef": "Sum of selling_days",
+              "format": "0.000"
             }
           ]
         }
@@ -51,6 +55,26 @@
             "id": "default"
           }
         }
+      ],
+      "cartesianTrendVisual": [
+        {
+          "properties": {
+            "showDataLabels": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "dataLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -60,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Max-Day Peak Ratio'"
+                  "Value": "'Selling Days'"
                 }
               }
             },

@@ -24,12 +24,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Numeric Distribution"
+                  "Property": "Assortment Depth"
                 }
               },
-              "queryRef": "_Measures.Numeric Distribution",
-              "nativeQueryRef": "Numeric Distribution",
-              "format": "0.0%;-0.0%;0.0%"
+              "queryRef": "_Measures.Assortment Depth",
+              "nativeQueryRef": "Assortment Depth",
+              "format": "0.000"
             }
           ]
         }
@@ -149,7 +149,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Monthly Selling Coverage'"
+                  "Value": "'Avg. Active Items per Store'"
                 }
               }
             },
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Share of eligible item–store–month records with sales'"
+                  "Value": "'Items sold per store, full period'"
                 }
               }
             },

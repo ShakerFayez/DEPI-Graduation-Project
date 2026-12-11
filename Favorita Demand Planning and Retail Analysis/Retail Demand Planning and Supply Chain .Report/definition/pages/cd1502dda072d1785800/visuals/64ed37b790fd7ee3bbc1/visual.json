@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "v6",
+  "name": "64ed37b790fd7ee3bbc1",
   "position": {
-    "x": 341.4602028354484,
-    "y": 511.10285137790049,
+    "x": 342.45869687972458,
+    "y": 237.25896646569154,
     "z": 5000,
-    "height": 265.33850156639943,
-    "width": 791.66569319810969,
+    "height": 794.59370844641978,
+    "width": 767.73420280879429,
     "tabOrder": 5000
   },
   "visual": {
@@ -135,14 +135,14 @@
                           "mid": {
                             "color": {
                               "Literal": {
-                                "Value": "'#f3b09b'"
+                                "Value": "'#f5c0af'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#72A6B1'"
+                                "Value": "'#FFFFFF'"
                               }
                             }
                           },
@@ -236,7 +236,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "110.74546477851133D"
+                  "Value": "95.04027705034818D"
                 }
               }
             }
@@ -748,5 +748,52 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "851344a8294d2873b892",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_store"
+              }
+            },
+            "Property": "store_type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6a07ea12cba62addb39c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_item"
+              }
+            },
+            "Property": "family"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ffb4d76a820f1bfd36eb",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Schema": "extension",
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Numeric Distribution"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

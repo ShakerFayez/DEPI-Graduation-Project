@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v8",
   "position": {
-    "x": 341.4602028354484,
-    "y": 239.23963255986831,
-    "z": 7000,
-    "height": 260.98869006531089,
-    "width": 791.66569319810969,
-    "tabOrder": 7000
+    "x": 340.65223682807573,
+    "y": 239.57959513183346,
+    "z": 4000,
+    "height": 791.7356932872309,
+    "width": 655.10045543860713,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -83,27 +83,6 @@
             },
             {
               "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "store_profile"
-                        }
-                      },
-                      "Property": "assortment_share"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Sum(store_profile.assortment_share)",
-              "nativeQueryRef": "Average of assortment_share",
-              "displayName": "Assortment Share",
-              "format": "0.0%;-0.0%;0.0%"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
@@ -151,21 +130,6 @@
               "queryRef": "_Measures.Perishable Share",
               "nativeQueryRef": "Perishable Share",
               "format": "0.0%;-0.0%;0.0%"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Schema": "extension",
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Return Rate"
-                }
-              },
-              "queryRef": "_Measures.Return Rate",
-              "nativeQueryRef": "Return Rate"
             }
           ]
         }
@@ -253,6 +217,62 @@
           "selector": {
             "metadata": "_Measures.Assortment Depth"
           }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_store.store_nbr"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Peak-to-Average (p95)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Weekly CV (unit-weighted)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Perishable Share"
+          }
         }
       ],
       "values": [
@@ -312,7 +332,7 @@
                                   },
                                   "Right": {
                                     "Literal": {
-                                      "Value": "1679D"
+                                      "Value": "1600D"
                                     }
                                   }
                                 }
@@ -364,20 +384,6 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "94.67679023547906D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Sum(store_profile.assortment_share)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
                   "Value": "111.27754473530504D"
                 }
               }
@@ -420,19 +426,46 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "84.34641351192926D"
+                  "Value": "71.69595748490089D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.Return Rate"
+            "metadata": "dim_store.store_nbr"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "43.91419375117428D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_store.store_type"
           }
         }
       ],
       "columnHeaders": [
         {
           "properties": {}
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "label": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All stores'"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -563,7 +596,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -597,7 +630,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Full period · Compare assortment breadth, demand peaks and weekly variability'"
+                  "Value": "'Full period · Highlighted days show shorter selling history'"
                 }
               }
             }

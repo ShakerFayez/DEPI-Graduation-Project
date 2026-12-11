@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v3",
   "position": {
-    "x": 1128,
-    "y": 24,
+    "x": 734.64013522363234,
+    "y": 24.332302630576816,
     "z": 2000,
     "height": 201,
     "width": 375,
@@ -29,7 +29,7 @@
               },
               "queryRef": "_Measures.Store Traffic",
               "nativeQueryRef": "Store Traffic",
-              "format": "0.00"
+              "format": "0.000"
             }
           ]
         }
@@ -180,7 +180,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average transactions per store-day'"
+                  "Value": "'Per store-day'"
                 }
               }
             }

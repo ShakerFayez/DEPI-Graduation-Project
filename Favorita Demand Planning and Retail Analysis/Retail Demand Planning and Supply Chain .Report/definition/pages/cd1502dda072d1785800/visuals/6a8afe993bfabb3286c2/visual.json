@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "v7",
+  "name": "6a8afe993bfabb3286c2",
   "position": {
-    "x": 341.4602028354484,
-    "y": 789.49078744756548,
+    "x": 1119.1460682343941,
+    "y": 237.25896646569154,
     "z": 6000,
-    "height": 252.28906706313387,
-    "width": 787.31588169702115,
+    "height": 369.31820251735,
+    "width": 778.92566349113827,
     "tabOrder": 6000
   },
   "visual": {
@@ -77,7 +77,8 @@
                 }
               },
               "queryRef": "item_stats.abc_class",
-              "nativeQueryRef": "abc_class"
+              "nativeQueryRef": "ABC",
+              "displayName": "ABC"
             },
             {
               "field": {
@@ -91,7 +92,38 @@
                 }
               },
               "queryRef": "item_stats.xyz_class",
-              "nativeQueryRef": "xyz_class"
+              "nativeQueryRef": "XYZ",
+              "displayName": "XYZ"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "item_stats"
+                    }
+                  },
+                  "Property": "first_week"
+                }
+              },
+              "queryRef": "Sum(item_stats.first_week)",
+              "nativeQueryRef": "First Week",
+              "displayName": "First Week"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "item_stats"
+                    }
+                  },
+                  "Property": "total_units"
+                }
+              },
+              "queryRef": "Sum(item_stats.total_units)",
+              "nativeQueryRef": "Total Units",
+              "displayName": "Total Units"
             }
           ]
         }
@@ -100,21 +132,16 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "item_reach"
-                      }
-                    },
-                    "Property": "stores_ever_selling"
+                  "SourceRef": {
+                    "Entity": "item_stats"
                   }
                 },
-                "Function": 0
+                "Property": "total_units"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -126,7 +153,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "194.2564381779203D"
+                  "Value": "133.90032473969327D"
                 }
               }
             }
@@ -140,7 +167,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "184.8527609776845D"
+                  "Value": "149.0110132573268D"
                 }
               }
             }
@@ -168,7 +195,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "108.62358697044039D"
+                  "Value": "83.91455049900073D"
                 }
               }
             }
@@ -182,7 +209,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "125.19770004582452D"
+                  "Value": "93.90857815696423D"
                 }
               }
             }
@@ -195,6 +222,91 @@
       "columnHeaders": [
         {
           "properties": {}
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_item.item_nbr"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(item_reach.stores_ever_selling)"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "item_stats.abc_class"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "item_stats.xyz_class"
+          }
+        },
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(item_stats.first_week)"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -325,7 +437,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'107 items sold in 15 or fewer stores · N/A = fewer than 8 active weeks'"
+                  "Value": "'107 items in ≤15 stores · N/A = under 8 active weeks · Week 0 = first data week'"
                 }
               }
             }
@@ -427,7 +539,7 @@
         "howCreated": "User"
       },
       {
-        "name": "4b6c712e369e64f71d1a",
+        "name": "2e04a07cd26960b8b666",
         "field": {
           "Column": {
             "Expression": {
@@ -441,7 +553,7 @@
         "type": "Advanced"
       },
       {
-        "name": "b05e72c69f7395cb48da",
+        "name": "8b8800007ecde684ec9b",
         "field": {
           "Column": {
             "Expression": {
@@ -455,7 +567,7 @@
         "type": "Categorical"
       },
       {
-        "name": "165127d90e59b4443c57",
+        "name": "31526c3547be4b27e57d",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -474,7 +586,7 @@
         "type": "Advanced"
       },
       {
-        "name": "833556c5807de7e67079",
+        "name": "884e317aa30e76ae463f",
         "field": {
           "Column": {
             "Expression": {
@@ -488,7 +600,7 @@
         "type": "Categorical"
       },
       {
-        "name": "f70062ba7fcf1354d9aa",
+        "name": "3133f0077272d9e42590",
         "field": {
           "Column": {
             "Expression": {
@@ -500,6 +612,34 @@
           }
         },
         "type": "Categorical"
+      },
+      {
+        "name": "f20c1b420309d51d99ab",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "first_week"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "78afcbee8076fd87670e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "item_stats"
+              }
+            },
+            "Property": "total_units"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }
