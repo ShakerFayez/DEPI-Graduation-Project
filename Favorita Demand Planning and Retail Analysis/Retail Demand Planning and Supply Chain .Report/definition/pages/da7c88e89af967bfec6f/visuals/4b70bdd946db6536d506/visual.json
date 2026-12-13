@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4b70bdd946db6536d506",
   "position": {
-    "x": 1260,
-    "y": 243,
-    "z": 14000,
-    "height": 813,
-    "width": 636,
-    "tabOrder": 14000
+    "x": 1131,
+    "y": 208,
+    "z": 1000,
+    "height": 412,
+    "width": 766,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "barChart",
@@ -98,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E66136'"
+                      "Value": "'#7CAAA9'"
                     }
                   }
                 }
@@ -402,7 +402,7 @@
                         }
                       }
                     ],
-                    "Top": 18
+                    "Top": 10
                   }
                 }
               },

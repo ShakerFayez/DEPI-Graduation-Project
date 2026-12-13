@@ -78,33 +78,123 @@
           "type": "Image"
         },
         {
-          "name": "bg-01-overview.png",
-          "path": "bg-01-overview.png",
+          "name": "Corporaci_n_Favorita_Logo4080796539473671.png",
+          "path": "Corporaci_n_Favorita_Logo4080796539473671.png",
           "type": "Image"
         },
         {
-          "name": "bg-02-demand-analysis.png",
-          "path": "bg-02-demand-analysis.png",
+          "name": "Corporaci_n_Favorita_Logo9742918512251614.png",
+          "path": "Corporaci_n_Favorita_Logo9742918512251614.png",
           "type": "Image"
         },
         {
-          "name": "bg-03-item-segmentation.png",
-          "path": "bg-03-item-segmentation.png",
+          "name": "demand_off32664409008685014.svg",
+          "path": "demand_off32664409008685014.svg",
           "type": "Image"
         },
         {
-          "name": "bg-04-forcast-analysis.png",
-          "path": "bg-04-forcast-analysis.png",
+          "name": "demand_off8258664934362183.svg",
+          "path": "demand_off8258664934362183.svg",
           "type": "Image"
         },
         {
-          "name": "bg-05-store-profile.png",
-          "path": "bg-05-store-profile.png",
+          "name": "demand_off8977041131559057.svg",
+          "path": "demand_off8977041131559057.svg",
           "type": "Image"
         },
         {
-          "name": "logo.jpg",
-          "path": "logo.jpg",
+          "name": "demand_on5370862976743375.svg",
+          "path": "demand_on5370862976743375.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forecast_analysis_off23461640639503312.svg",
+          "path": "forecast_analysis_off23461640639503312.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forecast_analysis_off4017244888636148.svg",
+          "path": "forecast_analysis_off4017244888636148.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forecast_analysis_off912598098518286.svg",
+          "path": "forecast_analysis_off912598098518286.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forecast_analysis_on15020857349738403.svg",
+          "path": "forecast_analysis_on15020857349738403.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forecast_analysis_on2868058796626116.svg",
+          "path": "forecast_analysis_on2868058796626116.svg",
+          "type": "Image"
+        },
+        {
+          "name": "item_segmentation_off945666583631486.svg",
+          "path": "item_segmentation_off945666583631486.svg",
+          "type": "Image"
+        },
+        {
+          "name": "item_segmentation10170240421969645.svg",
+          "path": "item_segmentation10170240421969645.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Network_coverage_off7396850258491366.svg",
+          "path": "Network_coverage_off7396850258491366.svg",
+          "type": "Image"
+        },
+        {
+          "name": "network_coverage_on40875640601236185.svg",
+          "path": "network_coverage_on40875640601236185.svg",
+          "type": "Image"
+        },
+        {
+          "name": "network_coverage_on7674401159240305.svg",
+          "path": "network_coverage_on7674401159240305.svg",
+          "type": "Image"
+        },
+        {
+          "name": "overview_off026119643833020012.svg",
+          "path": "overview_off026119643833020012.svg",
+          "type": "Image"
+        },
+        {
+          "name": "overview_off8021026199848238.svg",
+          "path": "overview_off8021026199848238.svg",
+          "type": "Image"
+        },
+        {
+          "name": "overview_off8482078590573555.svg",
+          "path": "overview_off8482078590573555.svg",
+          "type": "Image"
+        },
+        {
+          "name": "overview_on4086478811831419.svg",
+          "path": "overview_on4086478811831419.svg",
+          "type": "Image"
+        },
+        {
+          "name": "store_profile_off46732910637293135.svg",
+          "path": "store_profile_off46732910637293135.svg",
+          "type": "Image"
+        },
+        {
+          "name": "store_profile_off9143788828759076.svg",
+          "path": "store_profile_off9143788828759076.svg",
+          "type": "Image"
+        },
+        {
+          "name": "store_profile_on19424186931853216.svg",
+          "path": "store_profile_on19424186931853216.svg",
+          "type": "Image"
+        },
+        {
+          "name": "store_profile_on3512163350774907.svg",
+          "path": "store_profile_on3512163350774907.svg",
           "type": "Image"
         }
       ]

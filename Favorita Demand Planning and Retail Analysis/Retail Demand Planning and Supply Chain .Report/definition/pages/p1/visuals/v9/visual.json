@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v9",
   "position": {
     "x": 506.99682477170353,
@@ -19,7 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "items by volume and demand stability to guide how each class is planned."
+                    "value": "items by volume and demand stability to guide how each class is planned.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
                   }
                 ]
               }

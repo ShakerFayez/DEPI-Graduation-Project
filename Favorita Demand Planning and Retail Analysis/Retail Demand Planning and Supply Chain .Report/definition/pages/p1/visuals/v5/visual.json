@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v5",
   "position": {
-    "x": 94.186313891924883,
-    "y": 856.3977800173169,
+    "x": 96,
+    "y": 864,
     "z": 4000,
-    "height": 99.4188868859207,
-    "width": 207.55872876183446,
+    "height": 80,
+    "width": 192,
     "tabOrder": 4000
   },
   "visual": {
@@ -19,7 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "A one-screen summary of demand growth, predictability."
+                    "value": "A one-screen summary of demand growth, predictability.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
                   }
                 ]
               },

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d0fac14271bc7ad8bfff",
   "position": {
-    "x": 342,
-    "y": 243,
-    "z": 13000,
-    "height": 419,
-    "width": 900,
-    "tabOrder": 13000
+    "x": 341,
+    "y": 208,
+    "z": 0,
+    "height": 412,
+    "width": 766,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "lineChart",
@@ -176,9 +176,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 5,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#3E5555'"
                     }
                   }
                 }
@@ -398,35 +397,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "a0d72a967bb8ea9abf14",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_date"
-              }
-            },
-            "Property": "month_name"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7e362a444ade5dc33aa2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Schema": "extension",
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Seasonality Index"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

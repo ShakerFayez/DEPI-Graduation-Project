@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v13",
   "position": {
-    "x": 94.186313891924883,
-    "y": 957.56085790123632,
+    "x": 160,
+    "y": 976,
     "z": 12000,
-    "height": 75.000212913940175,
-    "width": 230.23321173581638,
+    "height": 80,
+    "width": 288,
     "tabOrder": 12000
   },
   "visual": {
@@ -19,17 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Compares stores and item distribution.",
+                    "value": "compares stores with one another, showing how they differ in sales volume and mix, and which ones stand out.",
                     "textStyle": {
-                      "fontSize": "var(--cds-font-size-body)"
+                      "fontSize": "10pt"
                     }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": ""
                   }
                 ]
               }
