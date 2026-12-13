@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dcb87776ba9728dc19da",
+  "position": {
+    "x": 24,
+    "y": 336,
+    "z": 8000,
+    "height": 56,
+    "width": 245,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "forecast analysis",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "bff9ee2b03c3f90c3ebb"
+}

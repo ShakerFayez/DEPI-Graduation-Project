@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "84a0828e767c1bb1e214",
   "position": {
-    "x": 342,
-    "y": 680,
-    "z": 16000,
-    "height": 376,
-    "width": 900,
-    "tabOrder": 16000
+    "x": 336,
+    "y": 640,
+    "z": 2000,
+    "height": 416,
+    "width": 768,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "lineChart",
@@ -114,8 +114,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#E66136'"
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
                     }
                   }
                 }
@@ -146,6 +147,13 @@
               "expr": {
                 "Literal": {
                   "Value": "3D"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'smooth'"
                 }
               }
             }
@@ -179,6 +187,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Scalar'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -313,7 +328,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'28-day shock window (Apr 16–May 13, 2016) showing staple stockpiling (+69.5% vs. PY)'"
+                  "Value": "'28-day shock window (Apr 16–May 13, 2016) · +69.5% raw lift vs. 2015'"
                 }
               }
             }

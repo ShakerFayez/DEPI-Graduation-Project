@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v11",
   "position": {
     "x": 713.37411818143107,
@@ -19,7 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Shows where demand is hardest to predict and where the baseline forecast is biased."
+                    "value": "Shows where demand is hardest to predict and where the baseline forecast is biased.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
                   }
                 ]
               },

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "94a51c7e5643df86c425",
+  "position": {
+    "x": 24,
+    "y": 464,
+    "z": 9000,
+    "height": 56,
+    "width": 245,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Network coverage",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "bff9ee2b03c3f90c3ebb"
+}

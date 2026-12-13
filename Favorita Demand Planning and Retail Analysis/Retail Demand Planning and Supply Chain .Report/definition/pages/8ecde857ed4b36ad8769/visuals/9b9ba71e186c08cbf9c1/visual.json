@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9b9ba71e186c08cbf9c1",
+  "position": {
+    "x": 24,
+    "y": 400,
+    "z": 7000,
+    "height": 56,
+    "width": 245,
+    "tabOrder": 3000
+  },
+  "visualGroup": {
+    "displayName": "Store Profile",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "213887cb66fb30cc48d6"
+}

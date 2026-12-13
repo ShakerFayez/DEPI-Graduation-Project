@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "67ecc36dbda1ae3d5f84",
+  "position": {
+    "x": 24,
+    "y": 208,
+    "z": 6000,
+    "height": 56,
+    "width": 245,
+    "tabOrder": 1000
+  },
+  "visualGroup": {
+    "displayName": "demand analysis",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "213887cb66fb30cc48d6"
+}

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "v7",
   "position": {
     "x": 301.74504265375936,
@@ -19,7 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "Demand peaks and dips, and holidays, paydays shifts."
+                    "value": "Demand peaks and dips, and holidays, paydays shifts.",
+                    "textStyle": {
+                      "fontSize": "8pt"
+                    }
                   }
                 ]
               }
