@@ -66,5 +66,12 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "d98f02b6ca47b1519492",
+      "target": "c740f23333482987fe6d",
+      "type": "NoFilter"
+    }
+  ]
 }
