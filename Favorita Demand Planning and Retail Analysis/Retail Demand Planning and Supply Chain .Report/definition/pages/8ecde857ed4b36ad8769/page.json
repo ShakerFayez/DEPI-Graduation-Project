@@ -66,5 +66,17 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "9087f4a5980ae714a26b",
+      "target": "3bed5c0a4ac5a512f2ca",
+      "type": "NoFilter"
+    },
+    {
+      "source": "9087f4a5980ae714a26b",
+      "target": "419079d3b45bec534346",
+      "type": "NoFilter"
+    }
+  ]
 }
