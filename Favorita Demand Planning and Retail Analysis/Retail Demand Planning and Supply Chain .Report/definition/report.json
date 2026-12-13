@@ -198,6 +198,17 @@
           "type": "Image"
         }
       ]
+    },
+    {
+      "name": "favoritaChatVisual_local_copilot",
+      "type": "CustomVisual",
+      "items": [
+        {
+          "name": "favoritaChatVisual_local_copilot.pbiviz.json",
+          "path": "favoritaChatVisual_local_copilot.pbiviz.json",
+          "type": "CustomVisualMetadata"
+        }
+      ]
     }
   ],
   "settings": {

@@ -6,7 +6,7 @@
     "y": 644,
     "z": 8000,
     "height": 412,
-    "width": 766,
+    "width": 768,
     "tabOrder": 12001
   },
   "visual": {
@@ -292,7 +292,7 @@
             "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -313,7 +313,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "14D"
                 }
               }
             },
@@ -540,7 +540,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ABC × XYZ Matrix'"
+                  "Value": "'WAPE by Product Family & Store Type'"
                 }
               }
             },
@@ -576,7 +576,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -610,7 +610,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cells = items · color = share of units · top 20% of items = 61.1% of units'"
+                  "Value": "'product families · color = WAPE % (30%–110% peach gradient)'"
                 }
               }
             }
@@ -624,6 +624,19 @@
               "expr": {
                 "Literal": {
                   "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
