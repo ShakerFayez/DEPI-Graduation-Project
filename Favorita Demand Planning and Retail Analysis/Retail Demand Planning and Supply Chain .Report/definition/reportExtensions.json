@@ -464,6 +464,12 @@
               }
             ]
           }
+        },
+        {
+          "name": "agent",
+          "dataType": "Double",
+          "expression": "\"\" ",
+          "formatString": "General Number"
         }
       ]
     }

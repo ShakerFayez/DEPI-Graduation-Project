@@ -1,0 +1,6 @@
+.env
+*.env
+favoritaChatVisual/src/secrets.ts
+src/secrets.ts
+dist/
+*.pbiviz

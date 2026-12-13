@@ -1,0 +1,29 @@
+{
+  "version": "1.0.6.0",
+  "author": {
+    "name": "Favorita BI Project",
+    "email": "copilot@favorita-demo.local"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/favoritaChatVisual_local_copilot.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "favoritaChatVisual_local_copilot",
+    "name": "favoritaChatVisual",
+    "displayName": "Favorita KPI Copilot",
+    "version": "1.0.6.0",
+    "description": "Local Ontology and KPI Assistant for Corporacion Favorita Power BI report",
+    "supportUrl": "http://127.0.0.1:8000/health",
+    "gitHubUrl": "",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

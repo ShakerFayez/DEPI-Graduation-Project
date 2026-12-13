@@ -1,0 +1,50 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Trigger Field",
+      "name": "trigger",
+      "kind": "GroupingOrMeasure"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "table": {
+        "rows": {
+          "for": {
+            "in": "trigger"
+          }
+        }
+      }
+    }
+  ],
+  "suppressDefaultTitle": true,
+  "supportsEmptyDataView": true,
+  "objects": {
+    "copilotAppearance": {
+      "displayName": "Copilot Appearance",
+      "properties": {
+        "showHeader": {
+          "displayName": "Show Header",
+          "type": {
+            "bool": true
+          }
+        },
+        "showStarterPrompts": {
+          "displayName": "Show Starter Prompts",
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    }
+  },
+  "privileges": [
+    {
+      "name": "WebAccess",
+      "essential": true,
+      "parameters": [
+        "http://127.0.0.1:8000"
+      ]
+    }
+  ]
+}
