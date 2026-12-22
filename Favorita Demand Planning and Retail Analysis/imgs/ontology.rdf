@@ -1,0 +1,811 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY rdf 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'>
+	<!ENTITY rdfs 'http://www.w3.org/2000/01/rdf-schema#'>
+	<!ENTITY xsd 'http://www.w3.org/2001/XMLSchema#'>
+	<!ENTITY owl 'http://www.w3.org/2002/07/owl#'>
+	<!ENTITY skos 'http://www.w3.org/2004/02/skos/core#'>
+	<!ENTITY fabric 'https://fabric.microsoft.com/ontology/cf83605b-13e1-4ac7-866b-89b0821d3a70#'>
+]>
+<rdf:RDF xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" xmlns:owl="http://www.w3.org/2002/07/owl#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:fabric="https://fabric.microsoft.com/ontology/cf83605b-13e1-4ac7-866b-89b0821d3a70#" xmlns:ns0="urn:fabric-internal:" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <owl:Ontology rdf:about="https://fabric.microsoft.com/ontology/cf83605b-13e1-4ac7-866b-89b0821d3a70">
+    <rdfs:label rdf:datatype="&xsd;string">ont_Favorita_Demand_Planning</rdfs:label>
+  </owl:Ontology>
+  <owl:DatatypeProperty rdf:about="&fabric;abs_error">
+    <rdfs:comment rdf:datatype="&xsd;string">Absolute forecast error: |forecast_units - actual_units|. WAPE = SUM(abs_error) / SUM(actual_units).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">abs_error</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;active_items">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of distinct items the store sold over the whole period (Assortment Depth).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">active_items</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;actual_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Actual units sold for that item, store and week (0 when the week had no sale but the same week last year did). Only weeks at least 52 weeks after the pair's first sales week are included, so totals are about 82% of Net Units for the same period. Do not reconcile them to fact_sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">actual_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;assortment_share">
+    <rdfs:comment rdf:datatype="&xsd;string">active_items divided by 4,036, the number of items with sales: the share of the selling catalog the store carries.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">assortment_share</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;avg_daily_tx">
+    <rdfs:comment rdf:datatype="&xsd;string">Average customer transactions per day at the store (Store Traffic).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">avg_daily_tx</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;avg_daily_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Average units sold per selling day at the store (whole period).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">avg_daily_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;city">
+    <rdfs:comment rdf:datatype="&xsd;string">City where the store is located.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_store" />
+    <rdfs:label rdf:datatype="&xsd;string">city</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;class">
+    <rdfs:comment rdf:datatype="&xsd;string">Numeric product class code within the family. A finer grouping than family. It is a code, not a measure.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_item" />
+    <rdfs:label rdf:datatype="&xsd;string">class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;date">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">date</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;dateTime" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;day_name">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">day_name</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;day_of_month">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">day_of_month</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.dim_date. Calendar dimension with one row per day from 2013-01-01 to 2017-08-15 (1,688 days). Holds year, quarter, month, weekday, weekend, payday and earthquake-window flags, the national holiday name (national holidays only) and the daily oil price (carried forward from the last known value). Use it to filter or group any fact by time. Data stops on 2017-08-15, so 2017 is a partial year. Seasonality Index follows the report definition: average daily units of the period divided by average daily units of the same year. The 2017 yearly baseline covers only 2017-01-01 to 2017-08-15, so 2017 month indexes are not comparable with 2016.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">dim_date</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Calendar</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Date</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Time</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;dim_date__date_key">
+    <rdfs:comment rdf:datatype="&xsd;string">Integer yyyymmdd. Join key from every fact (also week_mid_date_key, month_start_date_key, year_start_date_key).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.dim_item. Product dimension with one row per item (4,100 items; 4,036 have sales). Holds product family, class and a perishable flag. No item name, price or cost exists. Use it to group or filter by product family or perishability.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">dim_item</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Item</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Product</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Product family</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">SKU</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;dim_item__item_nbr">
+    <rdfs:comment rdf:datatype="&xsd;string">Item identifier. Key of dim_item and join key from fact_sales, item_stats, item_store_stats, item_store_week_fc, item_store_promo, item_coverage_grid and item_reach.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_item" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.dim_store. Store dimension with one row per store (54 stores): city, state, store type and store cluster. Use it to filter or group by geography or store type.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">dim_store</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Branch</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Location</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Outlet</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Shop</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Store</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;dim_store__store_nbr">
+    <rdfs:comment rdf:datatype="&xsd;string">Store identifier. Key of dim_store (54 stores) and join key from fact_sales, fact_transactions, item_store_stats, item_store_week_fc, item_store_promo, item_coverage_grid and store_profile.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_store" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;expected_promo_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Units the promo days would have sold at the non-promo daily rate: nonpromo_units / nonpromo_days x promo_days. Promo Uplift = SUM(promo_units) / SUM(expected_promo_units) - 1, using rows where promo_days &gt; 0 and nonpromo_days &gt; 0.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">expected_promo_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;fact_sales">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.fact_sales. Daily sales fact (about 125.5M rows), one row per store, item and day on which the item sold. unit_sales is in physical units only (no price or revenue); negative values are returns (is_return = 1). Days with no sale have no row, so a missing row means no recorded sale, not a measured zero or a stockout. onpromotion is NULL (not recorded) for 21,657,651 rows up to 2014-03-31. Covers 2013-01-01 to 2017-08-15; Dec 25 is missing every year.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">fact_sales</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Demand</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Sales</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Sales lines</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Unit sales</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;fact_sales__date_key">
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fact_sales__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fact_sales__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;fact_sales_to_dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.fact_sales.date_key = gold.dim_date.date_key (many-to-one). Daily sales by calendar day.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">fact_sales_to_dim_date</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_date" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;fact_sales_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.fact_sales.item_nbr = gold.dim_item.item_nbr (many-to-one). Groups or filters sales by family, class or perishable.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">fact_sales_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;fact_sales_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.fact_sales.store_nbr = gold.dim_store.store_nbr (many-to-one). Groups or filters sales by store, city, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">fact_sales_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;fact_transactions">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.fact_transactions. Daily store traffic: the number of customer transactions per store per day (transaction_count). Store × day grain only. It cannot be split by item or product family, so Units per Transaction is valid only at store level.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">fact_transactions</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Footfall</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Receipts</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Traffic</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Transactions</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;fact_transactions__date_key">
+    <rdfs:domain rdf:resource="&fabric;fact_transactions" />
+    <rdfs:label rdf:datatype="&xsd;string">date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;fact_transactions__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;fact_transactions" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;fact_transactions_to_dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.fact_transactions.date_key = gold.dim_date.date_key (many-to-one). Daily store traffic by calendar day.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_transactions" />
+    <rdfs:label rdf:datatype="&xsd;string">fact_transactions_to_dim_date</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_date" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;fact_transactions_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.fact_transactions.store_nbr = gold.dim_store.store_nbr (many-to-one). Groups or filters store traffic by store, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_transactions" />
+    <rdfs:label rdf:datatype="&xsd;string">fact_transactions_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;family">
+    <rdfs:comment rdf:datatype="&xsd;string">Product family of the item: 33 families, written in upper case, for example GROCERY I, BEVERAGES, CLEANING, PRODUCE, DAIRY. Some names contain commas or slashes (LIQUOR,WINE,BEER; BREAD/BAKERY), so match them exactly. Main grouping for product questions, family bars and filters.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_item" />
+    <rdfs:label rdf:datatype="&xsd;string">family</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;forecast_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Seasonal naive baseline forecast: equal to the actual unit sales of the same item and store exactly 52 weeks earlier (week_idx - 52), defaulting to 0 if no sales occurred that week (covers week_idx 52 to 240). Built for this project, not Corporacion Favorita's internal forecast.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">forecast_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;is_earthquake_window">
+    <rdfs:comment rdf:datatype="&xsd;string">TRUE on days affected by the 16 April 2016 earthquake (28-day window: 2016-04-16 to 2016-05-13).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">is_earthquake_window</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;is_national_holiday">
+    <rdfs:comment rdf:datatype="&xsd;string">National, non-transferred holiday on that date. Regional and local holidays are NOT included.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">is_national_holiday</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;is_payday">
+    <rdfs:comment rdf:datatype="&xsd;string">TRUE on public-sector paydays: the 15th and the last day of each month (111 days in total).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">is_payday</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;is_return">
+    <rdfs:comment rdf:datatype="&xsd;string">TRUE when unit_sales is negative (a return). Returns are rare: about 7.8K rows and about 143.6K units, roughly 0.013% of gross units. Breakdowns by store or family are mostly noise at this volume; report them with that caveat.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">is_return</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;is_weekend">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">is_weekend</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;item_coverage_grid">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_coverage_grid. Monthly selling-coverage grid at ITEM x OPEN STORE x MONTH grain (8.06M rows). sold_flag = 1 when the item had at least one sale in that store and month. Use for Numeric Distribution and active items per store by month. It shows selling coverage, not shelf availability or stockouts.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_coverage_grid</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Coverage</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Distribution</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Numeric distribution</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_coverage_grid__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_coverage_grid__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_coverage_grid_to_dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_coverage_grid.month_start_date_key = gold.dim_date.date_key (many-to-one; first day of the month). Monthly grain.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">item_coverage_grid_to_dim_date</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_date" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_coverage_grid_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_coverage_grid.item_nbr = gold.dim_item.item_nbr (many-to-one). Groups or filters selling coverage by family or perishable.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">item_coverage_grid_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_coverage_grid_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_coverage_grid.store_nbr = gold.dim_store.store_nbr (many-to-one). Groups or filters selling coverage by store, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">item_coverage_grid_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;item_reach">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_reach. ITEM-level reach summary (4,036 items): the number of stores that ever sold the item (stores_ever_selling) and its reach bin (reach_bin, sorted by reach_bin_order). Use for the distribution of items by number of selling stores. Whole period; no date or store filter.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_reach</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Item distribution</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Item reach</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_reach__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_reach" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_reach_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_reach.item_nbr = gold.dim_item.item_nbr (many-to-one). Whole-period reach per item; responds to family and perishable only.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_reach" />
+    <rdfs:label rdf:datatype="&xsd;string">item_reach_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;item_stats">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_stats. ITEM-level summary (one row per item, whole period, no date and no store). Weekly demand statistics (mean, standard deviation, CV), total units and ABC/XYZ class across all stores. Use for the ABC/XYZ matrix, Top-20% concentration and item CV. It does not respond to year, state or store-type filters.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_stats</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">ABC XYZ</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Item profile</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Item segmentation</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__abc_class">
+    <rdfs:comment rdf:datatype="&xsd;string">ABC class by total_units over the whole period, item level (all stores): A = about 203.8K units or more, B = 96.7K to 203.8K, C = below 96.7K.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">abc_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__active_weeks">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of weeks from the item's first to its last week with sales (last_week - first_week + 1), including weeks with no sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">active_weeks</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__cv_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Coefficient of variation of the item's weekly units (sd_weekly / mean_weekly), all stores. Weekly because zero-sale days are not stored.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">cv_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__first_week">
+    <rdfs:comment rdf:datatype="&xsd;string">Week index (same numbering as week_idx) of the item's first week with sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">first_week</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__last_week">
+    <rdfs:comment rdf:datatype="&xsd;string">Week index (same numbering as week_idx) of the item's last week with sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">last_week</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__mean_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Average weekly units of the item across all stores.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">mean_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__sd_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Standard deviation of the item's weekly units across all stores.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">sd_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__total_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Net units of the item over the whole period, all stores, through 2017-08-14 (complete weeks only). It excludes 2017-08-15, a one-day partial week, so the total is 762,662 units (about 0.07%) below Net Units from fact_sales. Basis for the ABC class.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">total_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__weeks_with_sales">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of weeks in which the item had at least one sale. Never above active_weeks.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">weeks_with_sales</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_stats__xyz_class">
+    <rdfs:comment rdf:datatype="&xsd;string">XYZ class by cv_weekly, item level: X = below 0.5 (stable), Y = 0.5 to 1 (variable), Z = above 1 (erratic), n/a = fewer than 8 active weeks (too little history).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">xyz_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_stats_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_stats.item_nbr = gold.dim_item.item_nbr (one-to-one, filters in both directions). 4,036 of the 4,100 items have a row. Item-level ABC/XYZ and CV; responds to family and perishable only.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">item_stats_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;item_store_promo">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_store_promo. Promotion comparison at ITEM x STORE x YEAR grain: promo days and units versus non-promo days and units, plus expected_promo_units (units the promo days would have sold without a promotion). Covers only the period where promotion was recorded (from 2014-04-01). Year grain only: never slice by month, quarter or date.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_store_promo</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Promo impact</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Promo uplift</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Promotion</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_promo__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_promo__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_promo_to_dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_promo.year_start_date_key = gold.dim_date.date_key (many-to-one; 1 January of the year). Year grain only: never filter by month, quarter or date.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_promo_to_dim_date</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_date" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_promo_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_promo.item_nbr = gold.dim_item.item_nbr (many-to-one). Groups or filters promotion comparison by family or perishable.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_promo_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_promo_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_promo.store_nbr = gold.dim_store.store_nbr (many-to-one). Groups or filters promotion comparison by store, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_promo_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;item_store_stats">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_store_stats. ITEM x STORE summary (174,641 rows, whole period, no date). Same statistics as item_stats but per item-store pair (weekly mean, SD, CV, total units, active weeks, ABC and XYZ class). Use it when a question needs a store, state or store-type split of segmentation.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_store_stats</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Item-store profile</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Item-store segmentation</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__abc_class">
+    <rdfs:comment rdf:datatype="&xsd;string">ABC class of the item at that store (ITEM x STORE level), by total_units over the whole period: A = about 5,484 units or more, B = 1,853 to 5,484, C = below 1,853. NULL when total_units is 0 or negative. Not the same as the item-level class in item_stats.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">abc_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__active_weeks">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of weeks from the item's first to its last week with sales at that store, including weeks with no sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">active_weeks</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__cv_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Coefficient of variation of the item's weekly units at that store (sd_weekly / mean_weekly).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">cv_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__first_week">
+    <rdfs:comment rdf:datatype="&xsd;string">Week index (same numbering as week_idx) of the item's first week with sales at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">first_week</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__last_week">
+    <rdfs:comment rdf:datatype="&xsd;string">Week index (same numbering as week_idx) of the item's last week with sales at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">last_week</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__mean_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Average weekly units of the item at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">mean_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__sd_weekly">
+    <rdfs:comment rdf:datatype="&xsd;string">Standard deviation of the item's weekly units at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">sd_weekly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__total_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Net units of the item at that store over the whole period, through 2017-08-14 (complete weeks only; 2017-08-15 is excluded). Basis for the ABC class.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">total_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__weeks_with_sales">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of weeks in which the item had at least one sale at that store. Never above active_weeks.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">weeks_with_sales</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_stats__xyz_class">
+    <rdfs:comment rdf:datatype="&xsd;string">XYZ class of the item at that store (ITEM x STORE level), by cv_weekly: X = below 0.5 (stable), Y = 0.5 to 1 (variable), Z = above 1 (erratic), n/a = fewer than 8 active weeks (too little history). Not the same as the item-level class in item_stats.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">xyz_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_stats_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_stats.item_nbr = gold.dim_item.item_nbr (many-to-one). Groups or filters item-store segmentation by family or perishable.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_stats_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_stats_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_stats.store_nbr = gold.dim_store.store_nbr (many-to-one). Splits item-store segmentation by store, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_stats" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_stats_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:Class rdf:about="&fabric;item_store_week_fc">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.item_store_week_fc. Seasonal naive baseline forecast backtest at ITEM x STORE x WEEK grain (17.97M rows, 151,876 item-store pairs, first mid-week date 2014-01-03). Forecast = actual units of the same item and store 52 weeks earlier. A pair gets rows only from 52 weeks after its first sales week, and only for weeks with a sale that week or 52 weeks earlier, so weeks with no sale in either week have no row. Holds actual_units, forecast_units, abs_error, signed_error and the promotion status of the week and of the same week last year. The forecast is a baseline built for this project, not the company's own forecast. Because the first 52 weeks of each pair are excluded, SUM(actual_units) covers about 82% of Net Units for the same dates (about 67% in 2014 and about 88% in 2015-2017), so do not reconcile it to fact_sales. WAPE and Bias exist for 2014-2017 only.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">item_store_week_fc</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Backtest</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Forecast</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Forecast accuracy</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_week_fc__abc_class">
+    <rdfs:comment rdf:datatype="&xsd;string">ABC class of the item at that store (ITEM x STORE level), used to break WAPE down by segment. Same classes as item_store_stats.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">abc_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_week_fc__item_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">item_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_week_fc__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;item_store_week_fc__xyz_class">
+    <rdfs:comment rdf:datatype="&xsd;string">XYZ class of the item at that store (ITEM x STORE level), used to break WAPE down by segment. Same classes as item_store_stats.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">xyz_class</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_week_fc_to_dim_date">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_week_fc.week_mid_date_key = gold.dim_date.date_key (many-to-one; mid-week date, starts 2014-01-03). Filters the forecast by year or month; there are no forecast rows before 2014.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_week_fc_to_dim_date</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_date" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_week_fc_to_dim_item">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_week_fc.item_nbr = gold.dim_item.item_nbr (many-to-one). Groups or filters forecast accuracy by family or perishable.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_week_fc_to_dim_item</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_item" />
+  </owl:ObjectProperty>
+  <owl:ObjectProperty rdf:about="&fabric;item_store_week_fc_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.item_store_week_fc.store_nbr = gold.dim_store.store_nbr (many-to-one). Groups or filters forecast accuracy by store, state or store type.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">item_store_week_fc_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;month">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">month</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;month_name">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">month_name</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;month_start_date_key">
+    <rdfs:comment rdf:datatype="&xsd;string">Date key (yyyymmdd) of the first day of the month. Joins to dim_date[date_key].</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">month_start_date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;national_holiday">
+    <rdfs:comment rdf:datatype="&xsd;string">National, non-transferred holiday on that date. Regional and local holidays are NOT included.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">national_holiday</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;nonpromo_days">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of days in that year with sales and no promotion for that item at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">nonpromo_days</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;nonpromo_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Units sold on non-promotion days for that item, store and year.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">nonpromo_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;oil_price">
+    <rdfs:comment rdf:datatype="&xsd;string">Daily oil price carried forward from the last known value (weekends and holidays repeat it). The first dates may be NULL. A demand driver, not a sales measure.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">oil_price</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;decimal" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;onpromotion">
+    <rdfs:comment rdf:datatype="&xsd;string">TRUE or FALSE when promotion was recorded; NULL means not recorded. NULL for every row up to 2014-03-31 (21,657,651 rows); promotion is recorded from 2014-04-01. Exclude NULLs in promo KPIs.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">onpromotion</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;p95_to_avg">
+    <rdfs:comment rdf:datatype="&xsd;string">95th-percentile daily units divided by avg_daily_units. A peak ratio less sensitive to one extreme day than peak_to_avg.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">p95_to_avg</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;peak_daily_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Highest single-day units sold at the store (whole period).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">peak_daily_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;peak_to_avg">
+    <rdfs:comment rdf:datatype="&xsd;string">Peak-to-Average ratio: peak_daily_units / avg_daily_units. Higher means peakier, more volatile demand.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">peak_to_avg</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;perishable">
+    <rdfs:comment rdf:datatype="&xsd;string">TRUE for perishable items. Perishability is set per family: all items in PRODUCE, DAIRY, BREAD/BAKERY, DELI, MEATS, POULTRY, EGGS, PREPARED FOODS and SEAFOOD are perishable (986 items in total), and no item in any other family is.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_item" />
+    <rdfs:label rdf:datatype="&xsd;string">perishable</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;boolean" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;promo_days">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of days in that year on which the item was on promotion at that store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">promo_days</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;promo_status">
+    <rdfs:comment rdf:datatype="&xsd;string">Promotion status of that item at that store in the week: Promo, No promo, No sales, or Unknown (promotion not recorded).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">promo_status</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;promo_status_ly">
+    <rdfs:comment rdf:datatype="&xsd;string">Promotion status of the same item and store in the same week last year: Promo, No promo, No sales, or Unknown.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">promo_status_ly</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;promo_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Units sold on promotion days for that item, store and year.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">promo_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;quarter">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">quarter</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;reach_bin">
+    <rdfs:comment rdf:datatype="&xsd;string">Bucket of stores_ever_selling: 1-5, 6-15, 16-30, 31-45, 46-51 or 52-54 stores. Sorted by reach_bin_order.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_reach" />
+    <rdfs:label rdf:datatype="&xsd;string">reach_bin</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;reach_bin_order">
+    <rdfs:comment rdf:datatype="&xsd;string">Sort key for reach_bin, from narrowest to widest reach.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_reach" />
+    <rdfs:label rdf:datatype="&xsd;string">reach_bin_order</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;sales_id">
+    <rdfs:comment rdf:datatype="&xsd;string">Unique identifier of the sales record. Key of fact_sales.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">sales_id</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;selling_days">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of days on which the store recorded sales. Most stores have 1,679, but some opened later (for example store 52 has 118), so compare stores with avg_daily_units, not total_units.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">selling_days</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;signed_error">
+    <rdfs:comment rdf:datatype="&xsd;string">Signed forecast error: forecast_units - actual_units. Positive = over-forecast, negative = under-forecast. Bias = SUM(signed_error) / SUM(actual_units).</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">signed_error</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;sold_flag">
+    <rdfs:comment rdf:datatype="&xsd;string">1 when the item had at least one sale at that store in that month, otherwise 0. Numeric Distribution = SUM(sold_flag) / COUNT(*). Shows selling coverage, not shelf availability.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_coverage_grid" />
+    <rdfs:label rdf:datatype="&xsd;string">sold_flag</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;state">
+    <rdfs:comment rdf:datatype="&xsd;string">State (province) where the store is located; 16 states. Pichincha (19 stores) and Guayas (11) hold 30 of the 54 stores, and 7 states have a single store, so a value for those states reflects one store, not the whole state.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_store" />
+    <rdfs:label rdf:datatype="&xsd;string">state</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;store_cluster">
+    <rdfs:comment rdf:datatype="&xsd;string">Cluster number grouping similar stores. A grouping label, not a measure.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_store" />
+    <rdfs:label rdf:datatype="&xsd;string">store_cluster</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:Class rdf:about="&fabric;store_profile">
+    <rdfs:comment rdf:datatype="&xsd;string">Warehouse table: gold.store_profile. STORE-level profile (54 rows, whole period): total units and transactions, average and peak daily units, peak-to-average ratios, selling days, active items and assortment share. Use for Store Traffic, Assortment Depth and Peak-to-Average by store. Use p95_to_avg as the primary peak-to-average metric because peak_to_avg is skewed by an extreme single-day outlier in store 35 (11.15x). It ignores date filters; for a specific year compute from fact_sales and fact_transactions.</rdfs:comment>
+    <rdfs:label rdf:datatype="&xsd;string">store_profile</rdfs:label>
+    <skos:altLabel rdf:datatype="&xsd;string">Store KPIs</skos:altLabel>
+    <skos:altLabel rdf:datatype="&xsd;string">Store profile</skos:altLabel>
+  </owl:Class>
+  <owl:DatatypeProperty rdf:about="&fabric;store_profile__store_nbr">
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">store_nbr</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;store_profile__total_units">
+    <rdfs:comment rdf:datatype="&xsd;string">Net units sold by the store over the whole period. Stores that opened later have lower totals, so compare stores with avg_daily_units.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">total_units</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+    <ns0:qualifiedPropertyName rdf:datatype="&xsd;string">true</ns0:qualifiedPropertyName>
+  </owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="&fabric;store_profile_to_dim_store">
+    <rdfs:comment rdf:datatype="&xsd;string">Joins gold.store_profile.store_nbr = gold.dim_store.store_nbr (one-to-one, filters in both directions). 54 rows, whole period. Responds to state and store type only.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">store_profile_to_dim_store</rdfs:label>
+    <rdfs:range rdf:resource="&fabric;dim_store" />
+  </owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;store_type">
+    <rdfs:comment rdf:datatype="&xsd;string">Store type code: A (9 stores), B (8), C (15), D (18), E (4). A grouping label, not a size or revenue measure.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;dim_store" />
+    <rdfs:label rdf:datatype="&xsd;string">store_type</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;string" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;stores_ever_selling">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of stores (1 to 54) that ever sold the item over the whole period.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_reach" />
+    <rdfs:label rdf:datatype="&xsd;string">stores_ever_selling</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;total_tx">
+    <rdfs:comment rdf:datatype="&xsd;string">Total customer transactions at the store over the whole period.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">total_tx</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;transaction_count">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of customer transactions for that store and day. Store level only; it cannot be split by item or product family.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_transactions" />
+    <rdfs:label rdf:datatype="&xsd;string">transaction_count</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;tx_days">
+    <rdfs:comment rdf:datatype="&xsd;string">Number of days with a transaction count recorded for the store.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;store_profile" />
+    <rdfs:label rdf:datatype="&xsd;string">tx_days</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;unit_sales">
+    <rdfs:comment rdf:datatype="&xsd;string">Units sold for that store, item and day. Negative values are returns. Net Units = SUM(unit_sales). Physical units only, no currency.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;fact_sales" />
+    <rdfs:label rdf:datatype="&xsd;string">unit_sales</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;double" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;week_idx">
+    <rdfs:comment rdf:datatype="&xsd;string">Week number counted in 7-day weeks from the start of the data. Forecast rows start at week 52 (mid-week date 2014-01-03), so there is no forecast for 2013.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">week_idx</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;week_mid_date_key">
+    <rdfs:comment rdf:datatype="&xsd;string">Date key (yyyymmdd) of the middle day of the week. Joins to dim_date[date_key]; use it to filter the forecast by year or month.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_week_fc" />
+    <rdfs:label rdf:datatype="&xsd;string">week_mid_date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;year">
+    <rdfs:domain rdf:resource="&fabric;dim_date" />
+    <rdfs:label rdf:datatype="&xsd;string">year</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="&fabric;year_start_date_key">
+    <rdfs:comment rdf:datatype="&xsd;string">Date key (yyyymmdd) of 1 January of the year. Joins to dim_date[date_key]. Year grain only: do not slice by month, quarter or date.</rdfs:comment>
+    <rdfs:domain rdf:resource="&fabric;item_store_promo" />
+    <rdfs:label rdf:datatype="&xsd;string">year_start_date_key</rdfs:label>
+    <rdfs:range rdf:resource="&xsd;integer" />
+  </owl:DatatypeProperty>
+  <ns0:Namespace rdf:about="urn:fabric-internal:namespace:default">
+    <rdfs:label rdf:datatype="&xsd;string">default</rdfs:label>
+  </ns0:Namespace>
+</rdf:RDF>
